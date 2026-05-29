@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Add Your Company · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-building"></i> Solar Directory</span>
+    <h1>Add your company to the directory</h1>
+    <p>Submit your solar company details below. All submissions are reviewed before appearing in the public directory.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <form method="post" class="form-grid">
+    {{ form.hidden_tag() }}
+    {% for field in [form.company_name, form.description, form.services, form.counties_served, form.contact_email, form.contact_phone, form.website_url, form.physical_address, form.year_established] %}
+      <div>
+        {{ field.label }}
+        {{ field() }}
+        {% if field.description %}<p class="muted" style="margin:4px 0 0;font-size:.85rem;">{{ field.description }}</p>{% endif %}
+      </div>
+    {% endfor %}
+    <div><label>{{ form.epra_licensed() }} {{ form.epra_licensed.label.text }}</label></div>
+    {{ form.submit() }}
+  </form>
+</div>
+{% endblock %}

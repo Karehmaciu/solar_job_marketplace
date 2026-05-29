@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Log in — OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-circle-user"></i> Sign In</span>
+    <h1>Welcome back</h1>
+    <p>Log in to your OGEAT account to manage jobs, bids, and messages.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Rate-limit warning banner -->
+<div id="rate-limit-warning" style="display:none; margin-bottom:1.2rem; background:#fff4d1; border:2px solid #f2b705; border-radius:10px; padding:14px 20px; display:flex; align-items:flex-start; gap:12px;">
+  <span style="font-size:1.6rem; line-height:1;">⏱️</span>
+  <div>
+    <strong style="color:#6f4a00; font-size:1rem;">Too many login attempts</strong>
+    <p style="margin:4px 0 0; color:#6f4a00; font-size:.92rem;">
+      You have made too many requests. Please wait a few minutes before trying again.
+      Repeated failed attempts may temporarily lock access for security reasons.
+    </p>
+  </div>
+</div>
+
+<div class="content-with-sidebar">
+
+  <!-- ── Main content ── -->
+  <div class="content-main">
+
+    <div class="card" style="max-width:520px;">
+      <form method="post" class="form-grid" id="login-form">
+        {{ form.hidden_tag() }}
+        <div>
+          {{ form.email.label }}
+          {{ form.email(placeholder="you@example.com", autocomplete="email") }}
+        </div>
+        <div>
+          {{ form.password.label }}
+          {{ form.password(autocomplete="current-password") }}
+        </div>
+        <label style="font-weight:500; display:flex; align-items:center; gap:8px;">
+          {{ form.remember() }} Remember me on this device
+        </label>
+        {{ form.submit(class="button", style="width:100%; margin-top:4px;") }}
+      </form>
+
+      <p style="margin-top:1rem; margin-bottom:.4rem;">
+        <a href="{{ url_for('main.forgot_password') }}">🔑 Forgot your password?</a>
+      </p>
+      <p style="margin:0 0 .5rem; font-size:.9rem; color:var(--muted);">
+        Administrators can use the <a href="{{ url_for('main.admin_login') }}">admin sign-in page</a>.
+      </p>
+      <p style="margin:0; font-size:.9rem; color:var(--muted);">
+        Don't have an account?
+        <a href="{{ url_for('main.register_client') }}">Register as a client</a>
+        or
+        <a href="{{ url_for('main.register_technician') }}">Register as a technician</a>.
+      </p>
+    </div>
+
+    <!-- Rate-limit notice (always visible, below form) -->
+    <div class="card" style="max-width:520px; margin-top:1.2rem; border-left:4px solid #f2b705; background:#fffdf0;">
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <span style="font-size:1.4rem;">⚠️</span>
+        <div>
+          <strong style="color:#6f4a00;">Login attempt limit</strong>
+          <p style="margin:4px 0 0; font-size:.88rem; color:#6f4a00;">
+            For your security, login is limited to <strong>10 attempts per hour</strong>.
+            If you see a "Too many requests" error, please wait a few minutes and try again.
+            Use "Forgot your password?" if you're having trouble signing in.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+
+    <!-- New to OGEAT? -->
+    <div class="sidebar-widget">
+      <h4>New to OGEAT?</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.register_client') }}">🏠 Register as a client</a></li>
+        <li><a href="{{ url_for('main.register_technician') }}">🔧 Register as a technician</a></li>
+        <li><a href="{{ url_for('main.how_it_works') }}">📋 How it works</a></li>
+      </ul>
+    </div>
+
+    <!-- Live ads -->
+    {% if ads %}
+      {% for ad in ads %}
+      <div class="sidebar-widget ad-card" style="border-left:4px solid var(--gold); padding-left:18px;">
+        <span style="font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);">Sponsored</span>
+        <p style="font-weight:700; margin:6px 0 4px; font-size:.95rem;">{{ ad.company_name }}</p>
+        <p style="font-size:.85rem; color:var(--muted); margin:0 0 10px;">{{ (ad.description or '')[:100] }}{% if (ad.description or '')|length > 100 %}…{% endif %}</p>
+        {% if ad.website_url %}
+        <a href="{{ ad.website_url }}" target="_blank" rel="noopener" class="button" style="font-size:.82rem; padding:6px 14px; min-height:34px;">Visit website →</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="sidebar-widget" style="border-left:4px solid var(--gold); background:#fffdf0;">
+        <h4>Advertise here</h4>
+        <p style="font-size:.88rem; color:var(--muted); margin:0 0 10px;">
+          Reach solar clients and technicians across Kenya.
+        </p>
+        <a href="{{ url_for('main.advertise') }}" class="button" style="font-size:.82rem; padding:6px 14px; min-height:34px;">Get started →</a>
+      </div>
+    {% endif %}
+
+    <!-- Account tips -->
+    <div class="sidebar-widget">
+      <h4>Account tips</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.forgot_password') }}">🔑 Reset your password</a></li>
+        <li><a href="{{ url_for('main.contact') }}">💬 Contact support</a></li>
+        <li><a href="{{ url_for('main.privacy') }}">🔒 Privacy policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick links -->
+    <div class="sidebar-widget">
+      <h4>Quick links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.browse_jobs') }}">💼 Browse solar jobs</a></li>
+        <li><a href="{{ url_for('main.company_directory') }}">🏢 Solar companies</a></li>
+        <li><a href="{{ url_for('main.newsletter') }}">📬 Newsletter</a></li>
+        <li><a href="{{ url_for('main.home') }}">🏡 Home</a></li>
+      </ul>
+    </div>
+
+  </aside>
+</div>
+{% endblock %}

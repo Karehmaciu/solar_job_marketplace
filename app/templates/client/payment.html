@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Technician search</h1>
+<div class="card">
+  <span class="badge">Free Access</span>
+  <p>Access to technician search is currently free. In the future, a small platform maintenance token may be introduced to help keep this service running.</p>
+  <a class="button" href="{{ url_for('main.technician_search') }}">Search technicians</a>
+</div>
+{% endblock %}

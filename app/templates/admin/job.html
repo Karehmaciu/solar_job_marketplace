@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Review job</h1>
+<div class="card">
+  <h2>{{ job.title }}</h2>
+  <p>{{ job.client.full_name }} · {{ job.client.email }}</p>
+  <p>{{ job.job_type }} · {{ job.county }}, {{ job.town }} · {{ job.area_public }}</p>
+  <p><strong>Private exact location:</strong> {{ job.exact_location or "Not provided" }}</p>
+  <p>{{ job.description }}</p>
+</div>
+<form method="post" class="form-grid">
+  {{ form.hidden_tag() }}
+  <div>{{ form.status.label }}{{ form.status() }}</div>
+  <div>{{ form.note.label }}{{ form.note() }}</div>
+  {{ form.submit() }}
+</form>
+{% endblock %}

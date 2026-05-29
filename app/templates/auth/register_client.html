@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Register as Client · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-bolt"></i> Post Solar Jobs</span>
+    <h1>Register as a client</h1>
+    <p>Post solar jobs and connect with verified, licensed technicians across all 47 counties — free.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="content-with-sidebar">
+
+  <!-- Registration form -->
+  <div class="content-main">
+
+    <div class="card">
+      <form method="post" class="form-grid">
+        {{ form.hidden_tag() }}
+        {% for field in [form.full_name, form.phone, form.email, form.password, form.confirm_password, form.county, form.town, form.area, form.latitude, form.longitude] %}
+          <div>{{ field.label }}{{ field() }}</div>
+        {% endfor %}
+        {{ form.submit() }}
+      </form>
+    </div>
+
+    <p class="muted" style="margin-top:1rem; font-size:.9rem;">
+      Already have an account? <a href="{{ url_for('main.login') }}">Sign in</a>
+      &nbsp;·&nbsp;
+      Are you a technician? <a href="{{ url_for('main.register_technician') }}">Register as technician</a>
+    </p>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Live approved ads -->
+    {% if ads %}
+      {% for ad in ads %}
+      <div class="sidebar-widget ad-card" style="border-left: 4px solid var(--gold, #f59e0b);">
+        <span style="font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); display:block; margin-bottom:6px;">Sponsored</span>
+        <h4 style="margin:0 0 6px; font-size:.95rem; color:var(--text);">{{ ad.ad_title }}</h4>
+        <p style="font-size:.85rem; margin-bottom:10px;">{{ ad.ad_description | truncate(120) }}</p>
+        <p style="font-size:.82rem; margin-bottom:4px; font-weight:600;">{{ ad.company_name }}</p>
+        {% if ad.website_url %}
+        <a href="{{ ad.website_url }}" target="_blank" rel="noopener" class="button" style="font-size:.82rem; padding:6px 14px;">Visit website ↗</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <!-- Fallback static promo when no live ads -->
+      <div class="sidebar-widget" style="border-left: 4px solid var(--gold, #f59e0b);">
+        <span style="font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); display:block; margin-bottom:6px;">Advertise here</span>
+        <h4 style="margin:0 0 6px; font-size:.95rem;">Reach solar buyers across Kenya</h4>
+        <p style="font-size:.85rem; margin-bottom:10px;">List your solar products or services in front of clients actively seeking solar solutions.</p>
+        <a href="{{ url_for('main.advertise') }}" class="button" style="font-size:.82rem; padding:6px 14px;">Get listed →</a>
+      </div>
+    {% endif %}
+
+    <!-- Why register widget -->
+    <div class="sidebar-widget">
+      <h4>✅ Why register?</h4>
+      <ul class="check-list" style="font-size:.88rem; margin:0;">
+        <li>✔ Post jobs — technicians come to you</li>
+        <li>✔ Get quotes from verified professionals</li>
+        <li>✔ Your contact stays private until you approve</li>
+        <li>✔ Use the free load calculator</li>
+        <li>✔ Access all 47 counties — always free</li>
+      </ul>
+    </div>
+
+    <!-- How it works quick steps -->
+    <div class="sidebar-widget">
+      <h4>⚡ How it works</h4>
+      <ol style="padding-left:1.2rem; margin:0; font-size:.88rem; line-height:1.7;">
+        <li>Register (this form)</li>
+        <li>Post your solar job</li>
+        <li>Receive quotes from local technicians</li>
+        <li>Choose your technician &amp; get it done</li>
+      </ol>
+      <a href="{{ url_for('main.how_it_works') }}" class="button secondary" style="margin-top:12px; width:100%; text-align:center; font-size:.85rem;">Learn more</a>
+    </div>
+
+    <!-- Quick links -->
+    <div class="sidebar-widget">
+      <h4>Quick links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.technician_search') }}">🔍 Find a technician</a></li>
+        <li><a href="{{ url_for('main.company_directory') }}">🏢 Solar companies</a></li>
+        <li><a href="{{ url_for('main.blog') }}">📰 Solar Energy Blog</a></li>
+        <li><a href="{{ url_for('main.newsletter') }}">📩 Newsletter</a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+</div>
+
+{% endblock %}

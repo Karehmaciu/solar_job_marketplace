@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-user-shield"></i> Admin Access</span>
+    <h1>Admin sign in</h1>
+    <p>All approvals and review actions are housed in the admin dashboard after sign-in.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="content-with-sidebar">
+  <div class="content-main">
+    <div class="card" style="max-width:520px; border-top:4px solid var(--brand-dark);">
+      <form method="post" class="form-grid" id="admin-login-form">
+        {{ form.hidden_tag() }}
+        <div>
+          {{ form.email.label }}
+          {{ form.email(placeholder="admin@ogeat.co.ke", autocomplete="username") }}
+        </div>
+        <div>
+          {{ form.password.label }}
+          {{ form.password(autocomplete="current-password") }}
+        </div>
+        <label style="font-weight:500; display:flex; align-items:center; gap:8px;">
+          {{ form.remember() }} Keep me signed in on this device
+        </label>
+        {{ form.submit(class="button", style="width:100%; margin-top:4px; background:var(--brand-dark);") }}
+      </form>
+
+      <p style="margin:1rem 0 .4rem; font-size:.92rem; color:var(--muted);">
+        Not an administrator? Use the <a href="{{ url_for('main.login') }}">standard login page</a>.
+      </p>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-widget" style="border-left:4px solid var(--brand-dark); background:#f6faf7;">
+      <h4>Admin console</h4>
+      <p style="font-size:.9rem; color:var(--muted); margin:0 0 10px;">
+        Client approvals, technician verification, job approvals, ads, and company reviews are all managed from the admin area.
+      </p>
+      <ul class="sidebar-links">
+        <li><span>Clients</span></li>
+        <li><span>Technicians</span></li>
+        <li><span>Jobs</span></li>
+        <li><span>Ads</span></li>
+        <li><span>Companies</span></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Browse Solar Jobs · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-briefcase"></i> Solar Jobs</span>
+    <h1>Browse solar jobs</h1>
+    <p>Approved jobs across Kenya — apply directly through OGEAT.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="content-with-sidebar">
+
+  <!-- Main content -->
+  <div class="content-main">
+
+    <!-- Filters -->
+    <form method="get" class="card" style="margin-bottom:1.5rem;">
+      <div class="grid grid-3" style="gap:12px; margin-bottom:12px;">
+        <input name="county" placeholder="County" value="{{ request.args.get('county','') }}">
+        <input name="job_type" placeholder="Job type" value="{{ request.args.get('job_type','') }}">
+        <input name="urgency" placeholder="Urgency" value="{{ request.args.get('urgency','') }}">
+      </div>
+      <button type="submit" class="button">Filter jobs</button>
+      {% if request.args %}
+        <a href="{{ url_for('main.browse_jobs') }}" class="button secondary" style="margin-left:8px;">Clear</a>
+      {% endif %}
+    </form>
+
+    <!-- Job listings -->
+    <div class="grid">
+      {% for job in jobs %}
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <span class="badge badge-approved">Approved</span>
+            <span class="muted" style="font-size:.82rem;">{{ job.county }}, {{ job.town }}</span>
+          </div>
+          <h3 style="margin:0 0 6px;">{{ job.title }}</h3>
+          <p class="muted" style="font-size:.88rem; margin-bottom:8px;">{{ job.job_type }} · {{ job.area_public }} · <strong>{{ job.urgency }}</strong></p>
+          <p style="margin-bottom:10px;">{{ job.description }}</p>
+          <p class="muted" style="font-size:.82rem; margin-bottom:14px;">📍 Exact location and client contact released upon acceptance.</p>
+          <a class="button" href="{{ url_for('main.apply_job', job_id=job.id) }}">Apply for this job</a>
+        </div>
+      {% else %}
+        <div class="card" style="text-align:center; padding:2.5rem;">
+          <p style="font-size:1.1rem; margin-bottom:6px;">No approved jobs right now.</p>
+          <p class="muted">Check back soon — new jobs are posted regularly.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div><!-- /content-main -->
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Live ads -->
+    {% if ads %}
+      {% for ad in ads %}
+        <div class="sidebar-widget ad-card" style="border-left:4px solid var(--gold);">
+          <p style="font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 6px;">Sponsored</p>
+          <strong style="font-size:.95rem; display:block; margin-bottom:6px;">{{ ad.company_name }}</strong>
+          {% if ad.ad_description %}
+            <p style="font-size:.85rem; margin:0 0 10px;">{{ ad.ad_description[:110] }}{% if ad.ad_description|length > 110 %}…{% endif %}</p>
+          {% endif %}
+          {% if ad.website_url %}
+            <a href="{{ ad.website_url }}" target="_blank" rel="noopener noreferrer" class="button" style="font-size:.82rem; padding:6px 14px; min-height:32px;">Visit website</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="sidebar-widget" style="border-left:4px solid var(--gold); text-align:center;">
+        <p style="font-size:.8rem; font-weight:700; margin:0 0 6px;">Advertise here</p>
+        <p style="font-size:.82rem; color:var(--muted); margin:0 0 10px;">Reach verified solar technicians across all 47 counties.</p>
+        <a href="{{ url_for('main.advertise') }}" class="button" style="font-size:.82rem; padding:6px 14px; min-height:32px;">Get listed →</a>
+      </div>
+    {% endif %}
+
+    <!-- Tips for applicants -->
+    <div class="sidebar-widget">
+      <h4>✅ Tips for applicants</h4>
+      <ul class="check-list" style="font-size:.88rem; margin:0; line-height:1.85;">
+        <li>✔ Read the full job description carefully</li>
+        <li>✔ Mention your county and availability</li>
+        <li>✔ Keep your message professional</li>
+        <li>✔ Ensure your profile is verified</li>
+        <li>✔ Apply promptly — jobs fill fast</li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="sidebar-widget">
+      <h4>📩 Get job alerts</h4>
+      <p style="font-size:.88rem; margin-bottom:12px;">New solar jobs delivered to your inbox every week.</p>
+      <form method="post" action="{{ url_for('main.subscribe') }}" class="sidebar-mini-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="source" value="browse_jobs_sidebar">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit" class="button">Subscribe free</button>
+      </form>
+    </div>
+
+    <!-- Quick links -->
+    <div class="sidebar-widget">
+      <h4>Quick links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.post_job') }}">📌 Post a solar job</a></li>
+        <li><a href="{{ url_for('main.technician_search') }}">🔍 Find a technician</a></li>
+        <li><a href="{{ url_for('main.company_directory') }}">🏢 Solar companies</a></li>
+        <li><a href="{{ url_for('main.blog') }}">📰 Solar Energy Blog</a></li>
+        <li><a href="{{ url_for('main.how_it_works') }}">💡 How it works</a></li>
+      </ul>
+    </div>
+
+  </aside><!-- /sidebar -->
+
+</div><!-- /content-with-sidebar -->
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Post a Solar Job · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-bolt"></i> Post a Job</span>
+    <h1>Post solar job</h1>
+    <p>Describe the solar work you need — verified, licensed technicians will see and apply.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<form method="post" class="form-grid">
+  {{ form.hidden_tag() }}
+  {% for field in [form.title, form.job_type, form.county, form.town, form.area_public, form.exact_location, form.budget_kes, form.urgency, form.description] %}
+    <div>{{ field.label }}{{ field() }}</div>
+  {% endfor %}
+  {{ form.submit() }}
+</form>
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Solar Energy Blog · OGEAT{% endblock %}
+{% block og_title %}Solar Energy Blog · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-newspaper"></i> Blog</span>
+    <h1>Solar Energy Blog</h1>
+    <p>Field-informed articles for Kenya's solar market, adapted from the founder's clean-energy LinkedIn posts and tailored for technicians, clients, and solar businesses.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="content-with-sidebar">
+  <div class="content-main">
+    <div class="blog-filters">
+      <a class="filter-chip{% if not current_category %} active{% endif %}" href="{{ url_for('main.blog') }}">All</a>
+      {% for category in categories %}
+      <a class="filter-chip{% if current_category == category %} active{% endif %}" href="{{ url_for('main.blog', category=category) }}">{{ category }}</a>
+      {% endfor %}
+    </div>
+
+    {% if featured_post %}
+    <div class="blog-featured card">
+      <div class="blog-featured-inner">
+        <div class="blog-featured-text">
+          <span class="badge">Featured</span>
+          <span class="blog-category">{{ featured_post.category }}</span>
+          <h2>{{ featured_post.title }}</h2>
+          <p>{{ featured_post.excerpt }}</p>
+          <div class="blog-meta">
+            <span>⏱ {{ featured_post.read_time }} min read</span>
+            <span>·</span>
+            <span>{{ featured_post.date }}</span>
+          </div>
+          <a class="button" href="{{ url_for('main.blog_post', slug=featured_post.slug) }}">Read article</a>
+        </div>
+        {% if featured_post.image %}
+        <div class="blog-featured-image">
+          <img src="{{ url_for('static', filename=featured_post.image) }}" alt="{{ featured_post.image_alt }}" loading="lazy">
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if current_category and not posts and not featured_post %}
+    <div class="card" style="padding:24px; margin-bottom:1rem;">
+      <h3 style="margin:0 0 8px;">No articles in {{ current_category }} yet</h3>
+      <p class="muted" style="margin:0 0 14px;">Try another topic or return to the full blog feed.</p>
+      <a class="button secondary" href="{{ url_for('main.blog') }}">View all articles</a>
+    </div>
+    {% endif %}
+
+    <div class="blog-grid">
+      {% for post in posts %}
+      <article class="blog-card">
+        {% if post.image %}
+        <a class="blog-card-media" href="{{ url_for('main.blog_post', slug=post.slug) }}">
+          <img src="{{ url_for('static', filename=post.image) }}" alt="{{ post.image_alt }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="blog-card-body">
+          <span class="blog-category">{{ post.category }}</span>
+          <h3><a href="{{ url_for('main.blog_post', slug=post.slug) }}">{{ post.title }}</a></h3>
+          <p class="muted">{{ post.excerpt }}</p>
+          <div class="blog-meta"><span>⏱ {{ post.read_time }} min read</span><span>·</span><span>{{ post.date }}</span></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="cta-banner" style="margin-top:2.5rem;">
+      <h3>Get solar tips in your inbox</h3>
+      <p>Join our newsletter for practical solar insights, technician updates, and new marketplace activity.</p>
+      <a class="button" href="{{ url_for('main.newsletter') }}" style="background:var(--gold); color:var(--brand-dark); font-weight:800; letter-spacing:.02em;">Subscribe to newsletter →</a>
+    </div>
+
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-widget sidebar-widget--mint">
+      <h4>☀ Stay informed</h4>
+      <p style="font-size:.88rem; margin-bottom:12px;">Monthly solar guides, job alerts, and licensing updates — free.</p>
+      <form method="post" action="{{ url_for('main.subscribe') }}" class="sidebar-mini-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="source" value="blog_sidebar">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit" class="button">Subscribe free</button>
+      </form>
+    </div>
+
+    <div class="sidebar-widget sidebar-widget--green">
+      <h4>Browse by topic</h4>
+      <ul class="sidebar-links">
+        <li>
+          <a class="sidebar-topic-link{% if not current_category %} active{% endif %}" href="{{ url_for('main.blog') }}">
+            <span>All articles</span>
+            <strong>{{ 1 + posts|length if featured_post else posts|length }}</strong>
+          </a>
+        </li>
+        {% for category in categories %}
+        <li>
+          <a class="sidebar-topic-link{% if current_category == category %} active{% endif %}" href="{{ url_for('main.blog', category=category) }}">
+            <span>{{ category }}</span>
+            <strong>{{ category_counts[category] }}</strong>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="sidebar-widget sidebar-widget--amber">
+      <h4>Recent articles</h4>
+      <ul class="sidebar-links sidebar-links--compact">
+        {% for post in recent_posts %}
+        <li>
+          <a class="sidebar-post-link{% if featured_post and post.slug == featured_post.slug %} active{% endif %}" href="{{ url_for('main.blog_post', slug=post.slug) }}">
+            <span>{{ post.title }}</span>
+            <small>{{ post.date }}</small>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <h4>Quick links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.post_job') }}">📌 Post a solar job</a></li>
+        <li><a href="{{ url_for('main.technician_search') }}">🔍 Find a technician</a></li>
+        <li><a href="{{ url_for('main.company_directory') }}">🏢 Solar companies</a></li>
+        <li><a href="{{ url_for('main.how_it_works') }}">💡 How it works</a></li>
+        <li><a href="{{ url_for('main.newsletter') }}">📰 Newsletter</a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+</div>
+
+{% endblock %}

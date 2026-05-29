@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Apply for Job · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-wrench"></i> Apply for Job</span>
+    <h1>Apply for job</h1>
+    <p>{{ job.title }}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>{{ job.title }}</h2>
+  <p>{{ job.county }}, {{ job.town }} · {{ job.area_public }}</p>
+</div>
+<form method="post" class="form-grid">
+  {{ form.hidden_tag() }}
+  <div>{{ form.message.label }}{{ form.message() }}</div>
+  {{ form.submit() }}
+</form>
+{% endblock %}

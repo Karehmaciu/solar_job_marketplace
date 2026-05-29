@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Technician dashboard</h1>
+{% if not current_user.is_email_verified %}
+<div class="flash warning" style="margin-bottom:1rem;">
+  Your email is not verified. <form method="post" action="{{ url_for('main.resend_verification') }}" style="display:inline;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;padding:0;">Resend verification email</button>
+  </form>
+</div>
+{% endif %}
+<p>Status: <span class="badge {{ 'warn' if current_user.technician_profile.status.value == 'pending' else '' }}">{{ current_user.technician_profile.status.value|title }}</span></p>
+{% if current_user.technician_profile.rating_average and current_user.technician_profile.rating_average > 0 %}
+<p style="margin-top:4px;">
+  <span class="star-rating" aria-label="Rating: {{ current_user.technician_profile.rating_average }} out of 5">
+    {% for i in range(1, 6) %}
+      <i class="fa-{% if i <= current_user.technician_profile.rating_average|int %}solid{% else %}regular{% endif %} fa-star" style="color:var(--gold);"></i>
+    {% endfor %}
+  </span>
+  <span style="margin-left:6px; font-weight:700;">{{ current_user.technician_profile.rating_average }}</span>
+  <span class="muted" style="font-size:.85rem;"> ({{ reviews|length }} review{{ 's' if reviews|length != 1 }})</span>
+</p>
+{% endif %}
+<div class="actions"><a class="button" href="{{ url_for('main.browse_jobs') }}">Browse jobs</a></div>
+
+<h2>Applications</h2>
+<div class="grid">
+  {% for app in applications %}
+    <div class="card"><h3>{{ app.job.title }}</h3><p>{{ app.status }} · {{ app.created_at.strftime("%Y-%m-%d") }}</p></div>
+  {% else %}<p>No applications yet.</p>{% endfor %}
+</div>
+
+<h2>Reviews</h2>
+{% if reviews %}
+<div class="grid">
+  {% for review in reviews %}
+  <div class="card">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+      <span class="star-rating" aria-label="{{ review.rating }} stars">
+        {% for i in range(1, 6) %}
+          <i class="fa-{% if i <= review.rating %}solid{% else %}regular{% endif %} fa-star" style="color:var(--gold); font-size:.9rem;"></i>
+        {% endfor %}
+      </span>
+      <span class="muted" style="font-size:.8rem;">{{ review.created_at.strftime("%d %b %Y") }}</span>
+    </div>
+    {% if review.comment %}
+    <p style="font-size:.9rem; margin:0 0 8px;">&ldquo;{{ review.comment }}&rdquo;</p>
+    {% endif %}
+    <p class="muted" style="font-size:.8rem;">Job: {{ review.job.title if review.job else 'N/A' }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No reviews yet. Reviews appear here once clients submit them for your completed jobs.</p>
+{% endif %}
+{% endblock %}

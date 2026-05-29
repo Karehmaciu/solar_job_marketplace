@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — OGEAT{% endblock %}
+{% block content %}
+<div style="min-height:55vh; display:flex; align-items:center; justify-content:center; padding:2rem 0;">
+  <div class="card" style="max-width:540px; width:100%; text-align:center; padding:2.5rem 2rem;">
+
+    {% if title == "Too many requests" %}
+      <div style="font-size:3.5rem; margin-bottom:.5rem;">⏱️</div>
+      <h1 style="color:#6f4a00; font-size:1.8rem; margin-bottom:.5rem;">Too many requests</h1>
+      <div style="background:#fff4d1; border:2px solid #f2b705; border-radius:10px; padding:14px 18px; margin:1rem 0 1.5rem; text-align:left;">
+        <p style="margin:0 0 8px; color:#6f4a00; font-weight:700;">⚠️ Login attempt limit reached</p>
+        <p style="margin:0; color:#6f4a00; font-size:.93rem;">{{ message }}</p>
+        <p style="margin:8px 0 0; color:#6f4a00; font-size:.88rem;">
+          Your access will automatically resume after a short cooldown period.
+          If you believe this is an error, please <a href="{{ url_for('main.contact') }}" style="color:#6f4a00; font-weight:700;">contact support</a>.
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="{{ url_for('main.login') }}" class="button">← Back to login</a>
+        <a href="{{ url_for('main.forgot_password') }}" class="button light" style="border:1.5px solid var(--line);">Reset password</a>
+      </div>
+
+    {% elif title == "Access denied" %}
+      <div style="font-size:3.5rem; margin-bottom:.5rem;">🔒</div>
+      <h1 style="color:var(--brand-dark); font-size:1.8rem; margin-bottom:.5rem;">Access denied</h1>
+      <p style="color:var(--muted); margin-bottom:1.5rem;">{{ message }}</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="{{ url_for('main.home') }}" class="button">← Go home</a>
+        <a href="{{ url_for('main.login') }}" class="button light" style="border:1.5px solid var(--line);">Log in</a>
+      </div>
+
+    {% else %}
+      <div style="font-size:3.5rem; margin-bottom:.5rem;">🔍</div>
+      <h1 style="color:var(--brand-dark); font-size:1.8rem; margin-bottom:.5rem;">{{ title }}</h1>
+      <p style="color:var(--muted); margin-bottom:1.5rem;">{{ message }}</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="{{ url_for('main.home') }}" class="button">← Go home</a>
+        <a href="{{ url_for('main.contact') }}" class="button light" style="border:1.5px solid var(--line);">Contact support</a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

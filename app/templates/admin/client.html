@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Review client</h1>
+<div class="card">
+  <h2>{{ client.full_name }}</h2>
+  <p>{{ client.email }} · {{ client.phone }}</p>
+  <p>{{ profile.county }} · {{ profile.town }} · {{ profile.area }}</p>
+</div>
+
+<div class="card">
+  <p><strong>Current status:</strong>
+    <span class="badge badge-{{ current_status }}">{{ current_status | capitalize }}</span>
+  </p>
+</div>
+
+<form method="post" class="form-grid" id="decision-form">
+  {{ form.hidden_tag() }}
+  <div style="display:none;">{{ form.status() }}</div>
+  <div>{{ form.note.label }}{{ form.note(placeholder="Add an approval note (optional)") }}</div>
+
+  <div class="actions" style="gap:0.5rem;flex-wrap:wrap;">
+    {% if current_status != 'approved' %}
+    <button type="button" class="button" style="background:#16a34a;" onclick="submitDecision('approved')">Approve</button>
+    {% else %}
+    <button type="button" class="button" style="background:#16a34a;opacity:0.6;cursor:default;" disabled>Approved</button>
+    {% endif %}
+    {% if current_status != 'suspended' %}
+    <button type="button" class="button" style="background:#dc2626;" onclick="submitDecision('suspended')">Suspend</button>
+    {% endif %}
+    {% if current_status != 'pending' %}
+    <button type="button" class="button secondary" onclick="submitDecision('pending')">Reset to Pending</button>
+    {% endif %}
+  </div>
+</form>
+
+<script>
+function submitDecision(status) {
+  document.querySelector('#decision-form select').value = status;
+  document.getElementById('decision-form').submit();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Contact Us · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-envelope"></i> Get In Touch</span>
+    <h1>Contact us</h1>
+    <p>Have a question, need support, or want to partner with us? Fill out the form and we'll respond within 48 hours.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Get in touch</h3>
+    <p>Have a question, need support, or want to partner with us? Fill out the form and we will respond within 48 hours.</p>
+    <p><strong>Email:</strong> <a href="mailto:elecsolar@gmail.com">elecsolar@gmail.com</a></p>
+    <p><strong>Platform:</strong> Off Grid Energy Alternative Technologies</p>
+    <p class="muted">For advertising enquiries, visit our <a href="{{ url_for('main.advertise') }}">advertising page</a>.</p>
+    <p class="muted">To add your company to our directory, visit <a href="{{ url_for('main.add_company') }}">add company</a>.</p>
+  </div>
+  <div class="card">
+    <form method="post" class="form-grid">
+      {{ form.hidden_tag() }}
+      <div>{{ form.full_name.label }}{{ form.full_name() }}</div>
+      <div>{{ form.email.label }}{{ form.email() }}</div>
+      <div>{{ form.subject.label }}{{ form.subject() }}</div>
+      <div>{{ form.message.label }}{{ form.message() }}</div>
+      {{ form.submit() }}
+    </form>
+  </div>
+</div>
+{% endblock %}

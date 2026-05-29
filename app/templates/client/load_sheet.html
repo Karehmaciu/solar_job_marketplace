@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Load Sheet · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-calculator"></i> Load Calculator</span>
+    <h1>Load sheet</h1>
+    <p>{{ job.title }}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="actions" style="margin-bottom:1rem;">
+  <a class="button secondary" href="{{ url_for('main.client_dashboard') }}">Back to dashboard</a>
+</div>
+
+<div class="card form-grid">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {% for field in [form.appliance_name, form.quantity, form.watts, form.hours_per_day, form.use_period, form.load_type, form.starting_surge_watts] %}
+      <div>{{ field.label }}{{ field() }}</div>
+    {% endfor %}
+    {{ form.submit() }}
+  </form>
+</div>
+
+<h2>Appliances</h2>
+<div class="table-wrap">
+  <table>
+    <tr><th>Appliance</th><th>Qty</th><th>Watts</th><th>Hours</th><th>Wh/day</th><th></th></tr>
+    {% for item in job.load_items %}
+      <tr>
+        <td>{{ item.appliance_name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.watts }}</td>
+        <td>{{ item.hours_per_day }}</td>
+        <td>{{ item.daily_wh|round(1) }}</td>
+        <td>
+          <form method="post" action="{{ url_for('main.delete_load_item', item_id=item.id) }}" style="display:inline;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="button secondary" style="min-height:32px;padding:4px 10px;font-size:.8rem;" onclick="return confirm('Remove this appliance?')">Remove</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No appliances added yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <span class="badge">System estimate</span>
+  <h2 style="margin-top:0.5rem;">{{ estimate.daily_kwh }} kWh/day</h2>
+  <table style="margin-top:0.5rem;">
+    <tr><td class="muted">Total connected watts</td><td><strong>{{ estimate.connected_watts }} W</strong></td></tr>
+    <tr><td class="muted">Suggested inverter</td><td><strong>{{ estimate.inverter_watts }} W</strong></td></tr>
+    <tr><td class="muted">Estimated battery</td><td><strong>{{ estimate.battery_wh }} Wh</strong></td></tr>
+    <tr><td class="muted">Estimated solar panels</td><td><strong>{{ estimate.panel_watts }} W</strong></td></tr>
+  </table>
+  {% for warning in estimate.warnings %}
+    <p class="badge warn" style="margin-top:0.5rem;">{{ warning }}</p>
+  {% endfor %}
+
+  {% if job.load_items %}
+  <div class="actions" style="margin-top:1rem;">
+    <a class="button" href="{{ url_for('main.job_report_pdf', job_id=job.id) }}">Download PDF report</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

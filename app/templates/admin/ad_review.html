@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Review Ad · Admin{% endblock %}
+{% block content %}
+<h1>Review advertising request</h1>
+<a class="button secondary" href="{{ url_for('main.admin_ads') }}" style="margin-bottom:1rem;display:inline-block;">Back to ads</a>
+<div class="card">
+  <h2>{{ ad.ad_title }}</h2>
+  <p><strong>Company:</strong> {{ ad.company_name }}</p>
+  <p><strong>Contact:</strong> {{ ad.contact_name }} · {{ ad.contact_email }} · {{ ad.contact_phone }}</p>
+  <p><strong>Placement:</strong> {{ ad.ad_placement }}</p>
+  {% if ad.website_url %}<p><strong>Website:</strong> <a href="{{ ad.website_url }}" target="_blank" rel="noopener noreferrer">{{ ad.website_url }}</a></p>{% endif %}
+  <p><strong>Description:</strong></p>
+  <p>{{ ad.ad_description }}</p>
+  <p class="muted">Submitted: {{ ad.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+</div>
+
+<div class="card" style="margin-top:1rem;">
+  <p><strong>Current status:</strong> <span class="badge badge-{{ ad.status.value }}">{{ ad.status.value|title }}</span></p>
+</div>
+
+<form method="post" class="form-grid" style="margin-top:1rem;">
+  {{ form.hidden_tag() }}
+  <div>{{ form.status.label }}{{ form.status() }}</div>
+  <div>{{ form.note.label }}{{ form.note(placeholder="Add a note (optional)") }}</div>
+  {{ form.submit() }}
+</form>
+{% endblock %}

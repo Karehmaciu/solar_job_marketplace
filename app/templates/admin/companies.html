@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Manage Companies · Admin{% endblock %}
+{% block content %}
+<h1>Company listing requests</h1>
+<a class="button secondary" href="{{ url_for('main.admin_dashboard') }}" style="margin-bottom:1rem;display:inline-block;">Back to dashboard</a>
+<div class="table-wrap">
+  <table>
+    <tr><th>Company</th><th>Email</th><th>Licensed</th><th>Status</th><th>Date</th><th></th></tr>
+    {% for company in companies %}
+      <tr>
+        <td>{{ company.company_name }}</td>
+        <td>{{ company.contact_email }}</td>
+        <td>{{ "Yes" if company.epra_licensed else "No" }}</td>
+        <td><span class="badge badge-{{ company.status.value }}">{{ company.status.value|title }}</span></td>
+        <td>{{ company.created_at.strftime("%Y-%m-%d") }}</td>
+        <td><a href="{{ url_for('main.admin_company_review', company_id=company.id) }}">Review</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No company listing requests yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Client dashboard</h1>
+{% if not current_user.is_email_verified %}
+<div class="flash warning" style="margin-bottom:1rem;">
+  Your email is not verified. <form method="post" action="{{ url_for('main.resend_verification') }}" style="display:inline;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;padding:0;">Resend verification email</button>
+  </form>
+</div>
+{% endif %}
+<div class="actions">
+  <a class="button" href="{{ url_for('main.post_job') }}">Post solar job</a>
+  <a class="button secondary" href="{{ url_for('main.technician_search') }}">Search technicians</a>
+</div>
+<h2>Your jobs</h2>
+<div class="grid">
+  {% for job in jobs %}
+    <div class="card">
+      <span class="badge {{ 'warn' if job.status.value == 'pending' else '' }}">{{ job.status.value|title }}</span>
+      <h3>{{ job.title }}</h3>
+      <p>{{ job.job_type }} · {{ job.county }}, {{ job.town }} · {{ job.urgency }}</p>
+      <p class="muted">Exact location is private.</p>
+      <a href="{{ url_for('main.load_sheet', job_id=job.id) }}">Open load sheet</a>
+      {% set app_data = job_applications.get(job.id, []) %}
+      {% if app_data %}
+      <details style="margin-top:12px;">
+        <summary style="cursor:pointer; font-weight:700; font-size:.88rem;">Applicants ({{ app_data|length }})</summary>
+        <ul style="list-style:none; padding:0; margin:8px 0 0;">
+          {% for item in app_data %}
+          <li style="display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:.88rem;">
+            <span><i class="fa-solid fa-user-tie" style="color:var(--brand); margin-right:6px;"></i>{{ item.app.technician.full_name }}</span>
+            {% if item.reviewed %}
+              <span class="badge" style="background:var(--brand); color:#fff;"><i class="fa-solid fa-star"></i> Reviewed</span>
+            {% else %}
+              <a class="button" style="padding:4px 12px; font-size:.8rem;" href="{{ url_for('main.review_technician', job_id=job.id, tech_id=item.app.technician_id) }}">Leave review</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No jobs yet.</p>
+  {% endfor %}
+</div>
+<h2>Payments</h2>
+<div class="table-wrap">
+  <table><tr><th>Amount</th><th>Status</th><th>Receipt</th><th>Date</th></tr>
+  {% for payment in payments %}
+    <tr><td>KES {{ payment.amount }}</td><td>{{ payment.status.value }}</td><td>{{ payment.mpesa_receipt_number or "-" }}</td><td>{{ payment.created_at.strftime("%Y-%m-%d") }}</td></tr>
+  {% endfor %}
+  </table>
+</div>
+{% endblock %}

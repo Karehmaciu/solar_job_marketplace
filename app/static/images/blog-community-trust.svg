@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Community trust around a solar project</title>
+  <desc id="desc">A stylized group of community members and a technician discussing a local solar installation plan.</desc>
+  <rect width="1200" height="675" fill="#e9efe7"/>
+  <rect y="520" width="1200" height="155" fill="#6d8b56"/>
+  <circle cx="915" cy="120" r="56" fill="#efc357"/>
+  <rect x="460" y="170" width="290" height="205" rx="22" fill="#f8f5ef"/>
+  <polygon points="430,190 605,92 780,190" fill="#8d6247"/>
+  <rect x="550" y="138" width="110" height="52" rx="10" fill="#1b425d"/>
+  <path d="M580 138v52M610 138v52M640 138v52M550 164h110" stroke="#70d7ff" stroke-width="4" opacity=".75"/>
+  <g fill="#183048">
+    <circle cx="270" cy="350" r="42"/>
+    <rect x="230" y="392" width="80" height="118" rx="30"/>
+    <circle cx="920" cy="352" r="42"/>
+    <rect x="880" y="394" width="80" height="116" rx="30"/>
+    <circle cx="150" cy="402" r="34"/>
+    <rect x="120" y="434" width="60" height="88" rx="22"/>
+  </g>
+  <g fill="#35566a">
+    <circle cx="380" cy="402" r="34"/>
+    <rect x="350" y="434" width="60" height="88" rx="22"/>
+  </g>
+  <path d="M286 430c72-22 132-28 184-20" fill="none" stroke="#f0c75c" stroke-width="8" stroke-linecap="round" stroke-dasharray="12 12"/>
+  <rect x="790" y="280" width="160" height="110" rx="16" fill="#fffbf4" stroke="#d9c49a" stroke-width="4"/>
+  <path d="M828 316h82M828 346h60" stroke="#577482" stroke-width="8" stroke-linecap="round"/>
+  <path d="M840 236c46 12 78 34 95 64" fill="none" stroke="#f0c75c" stroke-width="7" stroke-linecap="round"/>
+  <text x="82" y="88" fill="#183048" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">Renewable adoption follows trusted relationships</text>
+  <text x="82" y="136" fill="#3f5f6d" font-family="Segoe UI, Arial, sans-serif" font-size="24">People move when a project makes sense socially, financially, and locally, not only technically.</text>
+</svg>

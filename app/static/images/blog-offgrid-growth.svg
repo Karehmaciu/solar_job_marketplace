@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Off-grid solar growth illustration</title>
+  <desc id="desc">A stylized village scene with solar-powered homes, street lighting, and connected community activity.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f1e7cd"/>
+      <stop offset="100%" stop-color="#d3ebe1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="980" cy="120" r="60" fill="#f1c550"/>
+  <rect y="500" width="1200" height="175" fill="#6a8f52"/>
+  <path d="M0 470c150-50 280-50 430 0s290 50 430 0 240-54 340-14v219H0z" fill="#547041"/>
+  <g transform="translate(120 240)">
+    <rect x="0" y="95" width="210" height="135" rx="16" fill="#f7f2ea"/>
+    <polygon points="-20,105 105,25 232,105" fill="#a76543"/>
+    <rect x="68" y="70" width="86" height="40" rx="8" fill="#1b425c"/>
+    <path d="M96 70v40M124 70v40M152 70v40M68 90h86" stroke="#6bd8ff" stroke-width="4" opacity=".75"/>
+  </g>
+  <g transform="translate(450 285)">
+    <rect x="0" y="80" width="170" height="110" rx="14" fill="#f7f2ea"/>
+    <polygon points="-12,88 82,22 182,88" fill="#ba744b"/>
+    <rect x="45" y="56" width="76" height="34" rx="8" fill="#1b425c"/>
+    <path d="M70 56v34M96 56v34M45 73h76" stroke="#6bd8ff" stroke-width="4" opacity=".75"/>
+  </g>
+  <g transform="translate(760 230)">
+    <rect x="0" y="105" width="240" height="145" rx="18" fill="#f7f2ea"/>
+    <polygon points="-25,118 118,30 264,118" fill="#936247"/>
+    <rect x="86" y="74" width="100" height="44" rx="8" fill="#1b425c"/>
+    <path d="M111 74v44M136 74v44M161 74v44M86 96h100" stroke="#6bd8ff" stroke-width="4" opacity=".75"/>
+  </g>
+  <path d="M320 437h180M620 442h165M928 445h110" stroke="#f0cd65" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 14"/>
+  <circle cx="568" cy="455" r="16" fill="#f0cd65"/>
+  <rect x="566" y="360" width="10" height="95" fill="#384d3e"/>
+  <path d="M571 338c22 0 40 18 40 40v8h-80v-8c0-22 18-40 40-40z" fill="#f5e4a6"/>
+  <text x="84" y="90" fill="#183048" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">Off-grid growth starts with visible value</text>
+  <text x="84" y="138" fill="#395a69" font-family="Segoe UI, Arial, sans-serif" font-size="24">When solar solves real daily problems, one successful system influences the whole neighborhood.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Solar certificate illustration</title>
+  <desc id="desc">A stylized illustration of a framed solar training certificate with a ribbon, solar panel, and technician toolkit.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f3ebd8"/>
+      <stop offset="100%" stop-color="#dbece3"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#173951"/>
+      <stop offset="100%" stop-color="#24526f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="990" cy="115" r="58" fill="#f0c85b"/>
+  <rect x="144" y="110" width="520" height="400" rx="22" fill="#fbf8f1" stroke="#d5b46c" stroke-width="10"/>
+  <rect x="188" y="155" width="432" height="312" rx="12" fill="#fffdf8"/>
+  <text x="230" y="214" fill="#173a50" font-family="Georgia, Times New Roman, serif" font-size="42" font-weight="700">Solar Training Certificate</text>
+  <path d="M230 246h332" stroke="#d8b670" stroke-width="4"/>
+  <text x="230" y="300" fill="#466072" font-family="Segoe UI, Arial, sans-serif" font-size="24">Awarded for completing technical study in</text>
+  <text x="230" y="336" fill="#173a50" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700">solar design, safety, and field practice</text>
+  <text x="230" y="404" fill="#466072" font-family="Segoe UI, Arial, sans-serif" font-size="22">Professional learning matters when it improves</text>
+  <text x="230" y="434" fill="#466072" font-family="Segoe UI, Arial, sans-serif" font-size="22">real-world judgment and service quality.</text>
+  <circle cx="560" cy="438" r="42" fill="#d78f3f"/>
+  <path d="M542 474l-18 46 36-18 36 18-18-46" fill="#c85f46"/>
+  <path d="M785 264l105 220H680z" fill="url(#panel)"/>
+  <path d="M733 340l104 0M717 375l136 0M702 410l168 0M754 300l-30 146M791 300l0 146M828 300l32 146" stroke="#70d6ff" stroke-width="4" opacity=".72"/>
+  <rect x="874" y="426" width="108" height="38" rx="10" fill="#6f7f57"/>
+  <rect x="690" y="472" width="264" height="82" rx="18" fill="#305667"/>
+  <circle cx="740" cy="514" r="18" fill="#f0c85b"/>
+  <rect x="780" y="498" width="120" height="30" rx="8" fill="#e3ecef"/>
+  <path d="M963 238c37 52 48 126 31 201" fill="none" stroke="#f0c85b" stroke-width="8" stroke-dasharray="12 14" opacity=".75"/>
+  <text x="84" y="82" fill="#173a50" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">Certification should signal real capability</text>
+  <text x="84" y="630" fill="#436073" font-family="Segoe UI, Arial, sans-serif" font-size="24">A strong certificate matters most when it is backed by safe installation decisions and accountable field work.</text>
+</svg>

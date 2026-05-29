@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Register as a Technician · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-wrench"></i> Join Our Network</span>
+    <h1>Technician Registration</h1>
+    <p>Create your profile and start receiving solar installation job leads across Kenya.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+{# ── Two-column layout: form + sidebar ── #}
+<div class="content-with-sidebar">
+
+  {# ── Main form card ── #}
+  <div class="content-main">
+    <div class="card" style="padding:28px 28px 24px;">
+
+      <form method="post" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px 20px;">
+
+          {# Full name — full width #}
+          <div style="grid-column:1/-1;">
+            {{ form.full_name.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.full_name(style="width:100%; box-sizing:border-box;", placeholder="e.g. John Mwangi Kariuki") }}
+            {% for e in form.full_name.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+
+          {# Phone | Email #}
+          <div>
+            {{ form.phone.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.phone(style="width:100%; box-sizing:border-box;", placeholder="07xx xxx xxx") }}
+            {% for e in form.phone.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+          <div>
+            {{ form.email.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.email(style="width:100%; box-sizing:border-box;", placeholder="you@example.com") }}
+            {% for e in form.email.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+
+          {# Password | Confirm password #}
+          <div>
+            {{ form.password.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.password(style="width:100%; box-sizing:border-box;") }}
+            {% for e in form.password.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+          <div>
+            {{ form.confirm_password.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.confirm_password(style="width:100%; box-sizing:border-box;") }}
+            {% for e in form.confirm_password.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+
+          {# Divider #}
+          <div style="grid-column:1/-1; border-top:1px solid var(--line); margin:4px 0;"></div>
+
+          {# EPRA License number | License class #}
+          <div>
+            {{ form.epra_license_number.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.epra_license_number(style="width:100%; box-sizing:border-box;", placeholder="e.g. EPRA/T1/12345") }}
+            {% for e in form.epra_license_number.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+          <div>
+            {{ form.license_class.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.license_class(style="width:100%; box-sizing:border-box;") }}
+            {% for e in form.license_class.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+
+          {# Service areas — full width #}
+          <div style="grid-column:1/-1;">
+            {{ form.service_areas.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.service_areas(style="width:100%; box-sizing:border-box;", placeholder="e.g. Nairobi, Mombasa, Kisumu") }}
+            {% for e in form.service_areas.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+
+          {# Skills | Experience #}
+          <div>
+            {{ form.skills.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.skills(style="width:100%; box-sizing:border-box;", placeholder="e.g. PV installation, inverters") }}
+            {% for e in form.skills.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+          <div>
+            {{ form.experience.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.experience(style="width:100%; box-sizing:border-box;", placeholder="e.g. 5 years") }}
+            {% for e in form.experience.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+
+          {# Licence document — full width #}
+          <div style="grid-column:1/-1;">
+            {{ form.license_document.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+            {{ form.license_document(style="width:100%; box-sizing:border-box;") }}
+            <p style="font-size:.8rem; color:var(--muted); margin:4px 0 0;">Accepted formats: PDF, JPG, PNG · Max 5 MB</p>
+            {% for e in form.license_document.errors %}<p style="color:var(--danger);font-size:.82rem;margin:3px 0 0;">{{ e }}</p>{% endfor %}
+          </div>
+
+          {# Submit — full width #}
+          <div style="grid-column:1/-1; margin-top:6px;">
+            {{ form.submit(class="button", style="width:100%; justify-content:center; font-size:1rem; padding:13px 24px; background:var(--gold); color:var(--ink); font-weight:800;") }}
+          </div>
+
+        </div>{# /grid #}
+      </form>
+
+      <p style="margin:1.2rem 0 0; font-size:.88rem; color:var(--muted); text-align:center;">
+        Already have an account? <a href="{{ url_for('main.login') }}">Sign in</a>
+        &nbsp;·&nbsp; Looking to hire? <a href="{{ url_for('main.register_client') }}">Register as a client</a>
+      </p>
+
+    </div>{# /card #}
+  </div>{# /content-main #}
+
+  {# ── Sidebar ── #}
+  <aside class="sidebar">
+
+    {# What you need #}
+    <div class="sidebar-widget sidebar-widget--mint">
+      <h4><i class="fa-solid fa-clipboard-list" style="margin-right:6px;"></i>What you need to register</h4>
+      <ul class="check-list" style="font-size:.88rem; margin:0; line-height:2;">
+        <li>✔ Your full name and contact details</li>
+        <li>✔ A valid professional licence number</li>
+        <li>✔ Licence document (PDF, JPG, or PNG)</li>
+        <li>✔ Service areas (counties you cover)</li>
+        <li>✔ Skills and years of experience</li>
+      </ul>
+    </div>
+
+    {# What happens next #}
+    <div class="sidebar-widget sidebar-widget--green">
+      <h4><i class="fa-solid fa-arrows-rotate" style="margin-right:6px;"></i>What happens after you register</h4>
+      <ol style="padding-left:1.2rem; margin:0; font-size:.88rem; line-height:2;">
+        <li>Verify your email address</li>
+        <li>Admin reviews your licence document</li>
+        <li>Profile approved &amp; visible to clients</li>
+        <li>Start receiving job applications</li>
+      </ol>
+      <p class="muted" style="font-size:.8rem; margin:.8rem 0 0;">Review typically takes <strong>1–2 business days</strong>.</p>
+    </div>
+
+    {# Benefits #}
+    <div class="sidebar-widget sidebar-widget--amber">
+      <h4><i class="fa-solid fa-bolt" style="margin-right:6px;"></i>Why join OGEAT</h4>
+      <ul class="sidebar-links">
+        <li><a href="#"><i class="fa-solid fa-location-dot" style="color:var(--gold); width:16px;"></i> Reach clients across all 47 counties</a></li>
+        <li><a href="#"><i class="fa-solid fa-briefcase" style="color:var(--gold); width:16px;"></i> Browse and apply for solar jobs</a></li>
+        <li><a href="#"><i class="fa-solid fa-building" style="color:var(--gold); width:16px;"></i> Get listed in our technician directory</a></li>
+        <li><a href="#"><i class="fa-solid fa-file-pdf" style="color:var(--gold); width:16px;"></i> Download professional PDF job reports</a></li>
+        <li><a href="#"><i class="fa-solid fa-circle-check" style="color:var(--gold); width:16px;"></i> Build your verified professional profile</a></li>
+      </ul>
+    </div>
+
+    {# Quick links #}
+    <div class="sidebar-widget">
+      <h4>Quick links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.browse_jobs') }}"><i class="fa-solid fa-magnifying-glass" style="color:var(--gold); width:16px;"></i> Browse open solar jobs</a></li>
+        <li><a href="{{ url_for('main.company_directory') }}"><i class="fa-solid fa-building" style="color:var(--gold); width:16px;"></i> Solar companies directory</a></li>
+        <li><a href="{{ url_for('main.how_it_works') }}"><i class="fa-solid fa-circle-info" style="color:var(--gold); width:16px;"></i> How it works</a></li>
+        <li><a href="{{ url_for('main.login') }}"><i class="fa-solid fa-key" style="color:var(--gold); width:16px;"></i> Sign in to your account</a></li>
+      </ul>
+    </div>
+
+  </aside>{# /sidebar #}
+
+</div>{# /content-with-sidebar #}
+
+{% endblock %}

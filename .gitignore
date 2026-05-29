@@ -1,0 +1,15 @@
+.env
+.venv/
+.playwright-mcp/
+__pycache__/
+*.pyc
+*.log
+*.err.log
+desktop.ini
+instance/
+logs/
+private_uploads/*
+!private_uploads/.gitkeep
+!private_uploads/licenses/
+private_uploads/licenses/*
+!private_uploads/licenses/.gitkeep

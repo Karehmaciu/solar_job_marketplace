@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Review Company · Admin{% endblock %}
+{% block content %}
+<h1>Review company listing</h1>
+<a class="button secondary" href="{{ url_for('main.admin_companies') }}" style="margin-bottom:1rem;display:inline-block;">Back to companies</a>
+<div class="card">
+  <h2>{{ company.company_name }}</h2>
+  <p><strong>Email:</strong> {{ company.contact_email }}</p>
+  <p><strong>Phone:</strong> {{ company.contact_phone }}</p>
+  {% if company.website_url %}<p><strong>Website:</strong> <a href="{{ company.website_url }}" target="_blank" rel="noopener noreferrer">{{ company.website_url }}</a></p>{% endif %}
+  {% if company.physical_address %}<p><strong>Address:</strong> {{ company.physical_address }}</p>{% endif %}
+  {% if company.year_established %}<p><strong>Established:</strong> {{ company.year_established }}</p>{% endif %}
+  <p><strong>Licensed / Certified:</strong> {{ "Yes" if company.epra_licensed else "No" }}</p>
+  <p><strong>Services:</strong> {{ company.services }}</p>
+  <p><strong>Counties:</strong> {{ company.counties_served }}</p>
+  <p><strong>Description:</strong></p>
+  <p>{{ company.description }}</p>
+  {% if company.submitted_by_email %}<p class="muted">Submitted by: {{ company.submitted_by_email }}</p>{% endif %}
+  {% if company.is_pre_seeded %}<p class="muted">Pre-seeded by admin.</p>{% endif %}
+  <p class="muted">Created: {{ company.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+</div>
+
+<div class="card" style="margin-top:1rem;">
+  <p><strong>Current status:</strong> <span class="badge badge-{{ company.status.value }}">{{ company.status.value|title }}</span></p>
+</div>
+
+<form method="post" class="form-grid" style="margin-top:1rem;">
+  {{ form.hidden_tag() }}
+  <div>{{ form.status.label }}{{ form.status() }}</div>
+  <div>{{ form.note.label }}{{ form.note(placeholder="Add a note (optional)") }}</div>
+  {{ form.submit() }}
+</form>
+{% endblock %}

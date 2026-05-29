@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · OGEAT Blog{% endblock %}
+{% block og_title %}{{ post.title }} · OGEAT Blog{% endblock %}
+
+{% block content %}
+<div class="blog-post-header">
+  <a class="blog-back" href="{{ url_for('main.blog') }}">&larr; Back to blog</a>
+  <span class="blog-category">{{ post.category }}</span>
+  <h1>{{ post.title }}</h1>
+  {% if post.excerpt %}
+  <p class="blog-post-intro">{{ post.excerpt }}</p>
+  {% endif %}
+  <div class="blog-meta">
+    <span>⏱ {{ post.read_time }} min read</span>
+    <span>·</span>
+    <span>{{ post.date }}</span>
+  </div>
+</div>
+
+{% if post.image %}
+<div class="blog-post-hero">
+  <img src="{{ url_for('static', filename=post.image) }}" alt="{{ post.image_alt }}" loading="lazy">
+</div>
+{% endif %}
+
+<div class="blog-post-body">
+  {{ post.content | safe }}
+</div>
+
+<div class="blog-post-footer">
+  <a class="button secondary" href="{{ url_for('main.blog') }}">&larr; All articles</a>
+  <a class="button" href="{{ url_for('main.newsletter') }}">Subscribe for more</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Subscribers · Admin{% endblock %}
+{% block content %}
+<h1>Email subscribers</h1>
+<a class="button secondary" href="{{ url_for('main.admin_dashboard') }}" style="margin-bottom:1rem;display:inline-block;">Back to dashboard</a>
+<p class="muted">{{ subscribers|selectattr('is_active')|list|length }} active subscribers out of {{ subscribers|length }} total.</p>
+<div class="table-wrap">
+  <table>
+    <tr><th>Email</th><th>Name</th><th>Source</th><th>Status</th><th>Date</th></tr>
+    {% for sub in subscribers %}
+      <tr>
+        <td>{{ sub.email }}</td>
+        <td>{{ sub.full_name or "-" }}</td>
+        <td>{{ sub.source }}</td>
+        <td><span class="badge {{ 'warn' if not sub.is_active else '' }}">{{ "Active" if sub.is_active else "Unsubscribed" }}</span></td>
+        <td>{{ sub.subscribed_at.strftime("%Y-%m-%d") }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No subscribers yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

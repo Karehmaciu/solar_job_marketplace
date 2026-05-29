@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Solar Companies in Kenya · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-building"></i> Directory</span>
+    <h1>Solar companies in Kenya</h1>
+    <p>Verified and reputable solar companies operating across Kenya. All listings are reviewed and approved by our admin team.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="actions" style="margin-bottom:1.5rem;">
+  <a class="button" href="{{ url_for('main.add_company') }}">Add your company</a>
+</div>
+
+<!-- Approved advertisements -->
+{% if ads %}
+<div class="ad-banner">
+  {% for ad in ads %}
+    <div class="card ad-card">
+      <span class="badge warn">Sponsored</span>
+      <h3>{{ ad.ad_title }}</h3>
+      <p>{{ ad.ad_description[:200] }}{% if ad.ad_description|length > 200 %}...{% endif %}</p>
+      <p class="muted">{{ ad.company_name }}{% if ad.website_url %} · <a href="{{ ad.website_url }}" target="_blank" rel="noopener noreferrer">Visit website</a>{% endif %}</p>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="grid grid-2">
+  {% for company in companies %}
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">{{ company.company_name }}</h3>
+        {% if company.epra_licensed %}
+          <span class="badge">Licensed</span>
+        {% endif %}
+      </div>
+      {% if company.year_established %}
+        <p class="muted" style="margin-top:4px;">Est. {{ company.year_established }}</p>
+      {% endif %}
+      <p>{{ company.description[:250] }}{% if company.description|length > 250 %}...{% endif %}</p>
+      <p><strong>Services:</strong> {{ company.services }}</p>
+      <p><strong>Counties:</strong> {{ company.counties_served }}</p>
+      {% if company.physical_address %}
+        <p class="muted">{{ company.physical_address }}</p>
+      {% endif %}
+      <div class="actions" style="margin-top:8px;">
+        {% if company.website_url %}
+          <a class="button secondary" href="{{ company.website_url }}" target="_blank" rel="noopener noreferrer">Visit website</a>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <p>No companies listed yet. <a href="{{ url_for('main.add_company') }}">Be the first to add your company.</a></p>
+  {% endfor %}
+</div>
+{% endblock %}

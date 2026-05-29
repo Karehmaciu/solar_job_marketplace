@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Home EV charging with rooftop solar</title>
+  <desc id="desc">A stylized illustration showing a house with rooftop solar panels and an electric vehicle charging at home.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f4efe2"/>
+      <stop offset="100%" stop-color="#d7efe3"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#6f8a41"/>
+      <stop offset="100%" stop-color="#3f5f31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="930" cy="120" r="58" fill="#f3bf4c"/>
+  <rect y="500" width="1200" height="175" fill="url(#ground)"/>
+  <rect x="170" y="280" width="430" height="210" rx="20" fill="#f6f2ea"/>
+  <polygon points="145,305 385,170 630,305" fill="#244861"/>
+  <rect x="300" y="205" width="225" height="82" rx="10" fill="#16384d"/>
+  <path d="M355 205v82M410 205v82M465 205v82M520 205v82M300 246h225" stroke="#69d1ff" stroke-width="6" opacity=".65"/>
+  <rect x="230" y="340" width="105" height="95" rx="12" fill="#d8a456"/>
+  <rect x="390" y="335" width="140" height="55" rx="10" fill="#c6d6e0"/>
+  <rect x="690" y="360" width="275" height="105" rx="28" fill="#1b7d67"/>
+  <rect x="745" y="320" width="150" height="55" rx="18" fill="#1b7d67"/>
+  <circle cx="765" cy="472" r="38" fill="#1f2d3d"/>
+  <circle cx="900" cy="472" r="38" fill="#1f2d3d"/>
+  <path d="M635 315c35 10 54 42 54 92v18h-28v-18c0-30-7-50-26-61z" fill="#2d475b"/>
+  <rect x="605" y="300" width="44" height="32" rx="8" fill="#2d475b"/>
+  <rect x="570" y="288" width="60" height="88" rx="14" fill="#f5f3ef" stroke="#2d475b" stroke-width="8"/>
+  <path d="M600 313v40m-18-20h36" stroke="#1b7d67" stroke-width="8" stroke-linecap="round"/>
+  <path d="M988 232c-34 68-94 103-180 106" fill="none" stroke="#f3bf4c" stroke-width="8" stroke-dasharray="14 16" opacity=".8"/>
+  <text x="84" y="88" fill="#183048" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">Home charging with solar</text>
+  <text x="84" y="136" fill="#325166" font-family="Segoe UI, Arial, sans-serif" font-size="24">Peri-urban EV adoption depends on energy and transport planning working together.</text>
+</svg>

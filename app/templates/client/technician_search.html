@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Find Licensed Technicians · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-magnifying-glass"></i> Find Technicians</span>
+    <h1>Licensed technicians</h1>
+    <p>Browse verified, licensed solar professionals across Kenya. Filter by county, skill, or experience.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-3">
+  {% for tech in technicians %}
+    <div class="card">
+      <span class="badge">Verified</span>
+      <h3>{{ tech.user.full_name }}</h3>
+      <p>Class {{ tech.license_class }} · {{ tech.service_areas }}</p>
+      <p>{{ tech.skills }}</p>
+      {% if tech.rating_average and tech.rating_average > 0 %}
+      <p style="margin:6px 0 0;">
+        <span class="star-rating" aria-label="Rating {{ tech.rating_average }} out of 5">
+          {% for i in range(1, 6) %}
+            <i class="fa-{% if i <= tech.rating_average|int %}solid{% else %}regular{% endif %} fa-star" style="color:var(--gold); font-size:.85rem;"></i>
+          {% endfor %}
+        </span>
+        <span style="font-size:.82rem; font-weight:700; margin-left:4px;">{{ tech.rating_average }}</span>
+      </p>
+      {% else %}
+      <p class="muted" style="font-size:.82rem; margin:6px 0 0;">No reviews yet</p>
+      {% endif %}
+      <p class="muted">License document and phone remain private.</p>
+    </div>
+  {% else %}
+    <p>No verified technicians yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kenya's trusted marketplace connecting clients with licensed, professional solar technicians for installations, repairs, and maintenance.">
+  <meta name="keywords" content="solar Kenya, solar technician, licensed solar technician, solar installation, off-grid energy, solar repair Kenya">
+  <meta name="author" content="Off Grid Energy Alternative Technologies">
+  <meta property="og:title" content="{% block og_title %}Off Grid Energy Alternative Technologies{% endblock %}">
+  <meta property="og:description" content="Find verified, licensed solar technicians across all 47 Kenyan counties.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀</text></svg>">
+  <title>{% block title %}Off Grid Energy Alternative Technologies{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('main.home') }}">
+      <span class="brand-icon">☀</span> OGEAT
+    </a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+    <nav class="nav">
+      <a href="{{ url_for('main.home') }}">Home</a>
+      <a href="{{ url_for('main.how_it_works') }}">How it works</a>
+      <a href="{{ url_for('main.browse_jobs') }}">Browse jobs</a>
+      <a href="{{ url_for('main.company_directory') }}">Solar companies</a>
+      <a href="{{ url_for('main.blog') }}">Blog</a>
+      <a href="{{ url_for('main.faq') }}">FAQ</a>
+      <a href="{{ url_for('main.advertise') }}">Advertise</a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('main.route_dashboard') }}">Dashboard</a>
+        <form method="post" action="{{ url_for('main.logout') }}" style="display:inline;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="button secondary">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('main.register_technician') }}" class="button amber-outline">Join as technician</a>
+        <a href="{{ url_for('main.login') }}">Login</a>
+        <a class="button" href="{{ url_for('main.register_client') }}">Post a job</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main id="main-content">
+    {% block page_hero %}{% endblock %}
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Off Grid Energy Alternative Technologies</h4>
+        <p class="muted">Kenya's trusted marketplace for licensed, professional solar technicians. Connecting clients with verified professionals across all 47 counties.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick links</h4>
+        <a href="{{ url_for('main.how_it_works') }}">How it works</a>
+        <a href="{{ url_for('main.blog') }}">Blog</a>
+        <a href="{{ url_for('main.faq') }}">FAQ</a>
+        <a href="{{ url_for('main.newsletter') }}">Newsletter</a>
+        <a href="{{ url_for('main.company_directory') }}">Solar companies</a>
+        <a href="{{ url_for('main.advertise') }}">Advertise with us</a>
+        <a href="{{ url_for('main.contact') }}">Contact us</a>
+        <a href="{{ url_for('main.about') }}">About us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="{{ url_for('main.privacy') }}">Privacy policy</a>
+        <a href="{{ url_for('main.terms') }}">Terms of service</a>
+        <a href="{{ url_for('main.cookie_policy') }}">Cookie policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <p class="muted" style="font-size:.85rem; margin-bottom:12px;">Stay connected for solar tips, job alerts, and updates.</p>
+        <div class="social-icon-row">
+          <a href="https://www.facebook.com/ogeatkenya" target="_blank" rel="noopener" class="soc-icon" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://twitter.com/ogeatkenya" target="_blank" rel="noopener" class="soc-icon" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/ogeatkenya" target="_blank" rel="noopener" class="soc-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@ogeatkenya" target="_blank" rel="noopener" class="soc-icon" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="https://www.youtube.com/@ogeatkenya" target="_blank" rel="noopener" class="soc-icon" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/company/ogeatkenya" target="_blank" rel="noopener" class="soc-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/254700000000" target="_blank" rel="noopener" class="soc-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Stay updated</h4>
+        <p class="muted">Get solar industry news and updates.</p>
+        <form method="post" action="{{ url_for('main.subscribe') }}" class="subscribe-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="source" value="footer">
+          <input type="email" name="email" placeholder="Your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ now().year if now is defined else "2026" }} Off Grid Energy Alternative Technologies. All rights reserved.</span>
+      <div class="social-bar">
+        <a href="https://www.facebook.com/ogeatkenya" target="_blank" rel="noopener" title="Facebook" class="social-bar-icon"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://twitter.com/ogeatkenya" target="_blank" rel="noopener" title="X / Twitter" class="social-bar-icon"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/ogeatkenya" target="_blank" rel="noopener" title="Instagram" class="social-bar-icon"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@ogeatkenya" target="_blank" rel="noopener" title="TikTok" class="social-bar-icon"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://www.youtube.com/@ogeatkenya" target="_blank" rel="noopener" title="YouTube" class="social-bar-icon"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.linkedin.com/company/ogeatkenya" target="_blank" rel="noopener" title="LinkedIn" class="social-bar-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://wa.me/254700000000" target="_blank" rel="noopener" title="WhatsApp" class="social-bar-icon"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie consent banner -->
+  <div id="cookie-banner" class="cookie-banner" style="display:none;">
+    <div class="cookie-inner">
+      <p>We use cookies to improve your experience and for analytics. By continuing to use this site, you accept our <a href="{{ url_for('main.cookie_policy') }}">cookie policy</a>.</p>
+      <div class="cookie-actions">
+        <button onclick="acceptCookies()" class="button">Accept</button>
+        <button onclick="declineCookies()" class="button secondary">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cookie consent
+    (function() {
+      if (!localStorage.getItem('cookie_consent')) {
+        document.getElementById('cookie-banner').style.display = 'block';
+      }
+    })();
+    function acceptCookies() {
+      localStorage.setItem('cookie_consent', 'accepted');
+      document.getElementById('cookie-banner').style.display = 'none';
+    }
+    function declineCookies() {
+      localStorage.setItem('cookie_consent', 'declined');
+      document.getElementById('cookie-banner').style.display = 'none';
+    }
+
+    // ── Password show / hide toggle ──────────────────────────────────────
+    (function () {
+      function addToggle(input) {
+        var wrap = document.createElement('div');
+        wrap.className = 'pw-wrap';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pw-toggle';
+        btn.setAttribute('aria-label', 'Show password');
+        btn.innerHTML = '<i class="fa-regular fa-eye"></i>';
+        wrap.appendChild(btn);
+        btn.addEventListener('click', function () {
+          var show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+          btn.innerHTML = show
+            ? '<i class="fa-regular fa-eye-slash"></i>'
+            : '<i class="fa-regular fa-eye"></i>';
+        });
+      }
+      document.querySelectorAll('input[type="password"]').forEach(addToggle);
+    })();
+  </script>
+</body>
+</html>

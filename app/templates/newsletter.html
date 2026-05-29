@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Newsletter · OGEAT{% endblock %}
+{% block og_title %}Solar Energy Newsletter Kenya · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-envelope-open"></i> Free &middot; Monthly</span>
+    <h1>The OGEAT Solar Newsletter</h1>
+    <p>Monthly solar energy insights for Kenyan technicians and clients — licensing updates, installation guides, off-grid tips, job alerts, and industry news.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="newsletter-hero">
+  <div class="newsletter-hero-text">
+    <form method="post" action="{{ url_for('main.subscribe') }}" class="newsletter-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="source" value="newsletter_page">
+      <div class="newsletter-fields">
+        <input type="text" name="full_name" placeholder="Your name (optional)" maxlength="120">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit" class="button">Subscribe free</button>
+      </div>
+      <p class="muted" style="font-size:.85rem; margin-top:8px;">We respect your privacy. Read our <a href="{{ url_for('main.privacy') }}">privacy policy</a>.</p>
+    </form>
+  </div>
+
+  <div class="newsletter-benefits">
+    <h3>What you get</h3>
+    <ul class="check-list">
+      <li>✔ Monthly solar energy guides written for Kenya</li>
+      <li>✔ Licensing updates and licence renewal reminders</li>
+      <li>✔ New solar job alerts across all 47 counties</li>
+      <li>✔ Featured solar companies and product reviews</li>
+      <li>✔ Off-grid tips: batteries, inverters, water pumps</li>
+      <li>✔ Financing and subsidy scheme updates</li>
+    </ul>
+    <div class="newsletter-stat-row">
+      <div class="newsletter-stat">
+        <span class="stat-number">{{ subscriber_count }}+</span>
+        <span class="stat-label">Subscribers</span>
+      </div>
+      <div class="newsletter-stat">
+        <span class="stat-number">Monthly</span>
+        <span class="stat-label">Frequency</span>
+      </div>
+      <div class="newsletter-stat">
+        <span class="stat-number">Free</span>
+        <span class="stat-label">Always</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-with-sidebar">
+
+  <!-- Main content -->
+  <div class="content-main">
+
+    <!-- Past issues -->
+    <section>
+      <h2>Past issues</h2>
+      <p class="muted">Browse topics we have covered. Full archives available to subscribers.</p>
+      <div class="blog-grid" style="margin-top:1.5rem;">
+
+        <article class="blog-card">
+          <div class="blog-card-body">
+            <span class="blog-category">May 2026</span>
+            <h3>Issue #5 — Sizing your system: the complete load calculator guide</h3>
+            <p class="muted">We walked through OGEAT's load sheet calculator step by step and showed how to match panel wattage to daily household consumption.</p>
+            <a class="button secondary" href="{{ url_for('main.blog') }}">Read on blog</a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-body">
+            <span class="blog-category">April 2026</span>
+            <h3>Issue #4 — Battery deep-dive: lithium vs lead-acid in Kenya's climate</h3>
+            <p class="muted">Temperature extremes affect battery performance. We compared real-world data from installations across Rift Valley and Coast regions.</p>
+            <a class="button secondary" href="{{ url_for('main.blog') }}">Read on blog</a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-body">
+            <span class="blog-category">March 2026</span>
+            <h3>Issue #3 — Licensing updates 2026: what changed for solar technicians</h3>
+            <p class="muted">New licence renewal requirements, updated wiring standards, and what the revised ERC Act means for licensed professionals.</p>
+            <a class="button secondary" href="{{ url_for('main.blog') }}">Read on blog</a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-body">
+            <span class="blog-category">February 2026</span>
+            <h3>Issue #2 — Solar water pumps: the smallholder farmer's guide</h3>
+            <p class="muted">How Kenyan farmers across Makueni, Kitui, and Turkana counties are replacing diesel pumps with solar-powered irrigation systems.</p>
+            <a class="button secondary" href="{{ url_for('main.blog') }}">Read on blog</a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-body">
+            <span class="blog-category">January 2026</span>
+            <h3>Issue #1 — Welcome to OGEAT: Kenya's free solar jobs marketplace</h3>
+            <p class="muted">Our launch issue: the story behind OGEAT, why we built a free platform, and how it connects verified, licensed technicians with clients across Kenya.</p>
+            <a class="button secondary" href="{{ url_for('main.blog') }}">Read on blog</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Unsubscribe note -->
+    <div class="card" style="margin-top:2.5rem; text-align:center; background:var(--bg-alt);">
+      <p class="muted">Already subscribed and want to leave? <a href="{{ url_for('main.contact') }}">Contact us</a> with your email address and we will remove you within 24 hours.</p>
+    </div>
+
+  </div><!-- /content-main -->
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Recent blog articles -->
+    <div class="sidebar-widget">
+      <h4>📝 Recent articles</h4>
+      <ul class="sidebar-posts">
+        <li>
+          <a href="{{ url_for('main.blog_post', slug='sizing-off-grid-solar-system-kenya') }}">How to size an off-grid solar system for a Kenyan home</a>
+          <div class="sp-meta">Off-grid · 8 min · May 2026</div>
+        </li>
+        <li>
+          <a href="{{ url_for('main.blog_post', slug='epra-license-solar-technician-kenya') }}">What is a solar technician licence and why it matters in Kenya</a>
+          <div class="sp-meta">Policy &amp; Licensing · 5 min · May 2026</div>
+        </li>
+        <li>
+          <a href="{{ url_for('main.blog_post', slug='solar-panel-types-kenya') }}">Monocrystalline vs polycrystalline panels: which is right for Kenya?</a>
+          <div class="sp-meta">Installation · 6 min · Apr 2026</div>
+        </li>
+        <li>
+          <a href="{{ url_for('main.blog_post', slug='solar-battery-maintenance-tips') }}">5 battery maintenance habits that extend your system's life</a>
+          <div class="sp-meta">Maintenance · 4 min · Apr 2026</div>
+        </li>
+      </ul>
+      <a class="button secondary" href="{{ url_for('main.blog') }}" style="margin-top:14px; width:100%; text-align:center;">View all articles</a>
+    </div>
+
+    <!-- What you get reminder -->
+    <div class="sidebar-widget">
+      <h4>☀ What you get</h4>
+      <ul class="check-list" style="margin:0; font-size:.88rem;">
+        <li>✔ Monthly solar guides</li>
+        <li>✔ Licensing &amp; renewal updates</li>
+        <li>✔ New job alerts — all counties</li>
+        <li>✔ Off-grid tips &amp; product reviews</li>
+        <li>✔ Financing scheme updates</li>
+      </ul>
+    </div>
+
+    <!-- Quick links -->
+    <div class="sidebar-widget">
+      <h4>Quick links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.post_job') }}">📌 Post a solar job</a></li>
+        <li><a href="{{ url_for('main.technician_search') }}">🔍 Find a technician</a></li>
+        <li><a href="{{ url_for('main.company_directory') }}">🏢 Solar companies</a></li>
+        <li><a href="{{ url_for('main.blog') }}">📰 Solar Energy Blog</a></li>
+      </ul>
+    </div>
+
+  </aside><!-- /sidebar -->
+
+</div><!-- /content-with-sidebar -->
+
+{% endblock %}

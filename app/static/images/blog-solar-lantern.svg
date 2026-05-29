@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Portable solar lantern illustration</title>
+  <desc id="desc">A stylized portable solar lantern glowing at night beside a small solar panel.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#14253f"/>
+      <stop offset="100%" stop-color="#0a1527"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="52%" r="38%">
+      <stop offset="0%" stop-color="#ffe7a1"/>
+      <stop offset="100%" stop-color="#ffe7a1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#night)"/>
+  <circle cx="600" cy="350" r="260" fill="url(#glow)"/>
+  <rect y="540" width="1200" height="135" fill="#16273a"/>
+  <rect x="740" y="360" width="240" height="130" rx="14" fill="#0d2337" stroke="#59d2f5" stroke-width="5"/>
+  <path d="M800 360v130M860 360v130M920 360v130M740 423h240" stroke="#59d2f5" stroke-width="5" opacity=".8"/>
+  <path d="M855 490l-58 70" stroke="#72879c" stroke-width="8"/>
+  <path d="M865 490l62 70" stroke="#72879c" stroke-width="8"/>
+  <rect x="330" y="245" width="210" height="230" rx="34" fill="#26384c"/>
+  <rect x="365" y="285" width="140" height="145" rx="18" fill="#fbe7a5"/>
+  <rect x="388" y="210" width="94" height="40" rx="18" fill="#26384c"/>
+  <path d="M410 210c0-34 18-54 25-61 7-8 15-9 24-9s17 1 24 9c7 7 25 27 25 61" fill="none" stroke="#a8b6c6" stroke-width="10"/>
+  <circle cx="433" cy="355" r="12" fill="#d39a2c"/>
+  <path d="M438 348l-10 18h12l-8 16" fill="none" stroke="#d39a2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="165" cy="105" r="2" fill="#cfe8ff"/>
+  <circle cx="230" cy="70" r="3" fill="#cfe8ff"/>
+  <circle cx="1040" cy="96" r="2" fill="#cfe8ff"/>
+  <circle cx="1115" cy="146" r="3" fill="#cfe8ff"/>
+  <text x="86" y="100" fill="#f5f4f0" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">Quality solar lights build trust</text>
+  <text x="86" y="146" fill="#b8cad8" font-family="Segoe UI, Arial, sans-serif" font-size="24">A dependable lantern can be a household's first proof that solar is worth believing in.</text>
+</svg>

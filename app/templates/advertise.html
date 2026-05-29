@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Advertise With Us · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-bullhorn"></i> Advertise</span>
+    <h1>Advertise on OGEAT</h1>
+    <p>Put your solar products and services in front of Kenya's most engaged solar audience — technicians, clients, and companies across all 47 counties.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="content-with-sidebar">
+
+  <!-- Main content -->
+  <div class="content-main">
+
+    <!-- Ad placement options -->
+    <div class="grid grid-3" style="margin-bottom:2rem;">
+      <div class="card">
+        <span class="badge">Sidebar</span>
+        <h3>Sidebar ads</h3>
+        <p>Appear alongside job listings, technician search, and registration pages. High visibility with a targeted solar-industry audience.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Banner</span>
+        <h3>Top banner ads</h3>
+        <p>Premium placement at the top of key pages. Maximum visibility for product launches and promotions.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Footer</span>
+        <h3>Footer ads</h3>
+        <p>Persistent brand presence across every page. Cost-effective for awareness campaigns.</p>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h3>How it works</h3>
+      <ol style="padding-left:1.3rem; margin:0 0 12px; line-height:1.9;">
+        <li>Submit your ad request using the form below.</li>
+        <li>Our team reviews it within <strong>48 hours</strong> to ensure relevance to our solar audience.</li>
+        <li>We contact you with pricing and placement confirmation.</li>
+        <li>Once approved, your ad goes live immediately.</li>
+      </ol>
+      <p class="muted" style="margin:0; font-size:.9rem;">All ads must relate to solar energy, renewable energy, or closely related industries. We reserve the right to reject submissions that do not meet our standards.</p>
+    </div>
+
+    <!-- Submission form -->
+    <div class="card">
+      <h3>Submit your ad request</h3>
+      <form method="post" class="form-grid">
+        {{ form.hidden_tag() }}
+        {% for field in [form.company_name, form.contact_name, form.contact_email, form.contact_phone, form.ad_title, form.ad_description, form.website_url, form.ad_placement] %}
+          <div>{{ field.label }}{{ field() }}</div>
+        {% endfor %}
+        {{ form.submit() }}
+      </form>
+    </div>
+
+  </div><!-- /content-main -->
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Who sees your ad -->
+    <div class="sidebar-widget">
+      <h4>👥 Who sees your ad</h4>
+      <ul class="check-list" style="font-size:.88rem; margin:0;">
+        <li>✔ Clients posting solar installation jobs</li>
+        <li>✔ Licensed technicians browsing opportunities</li>
+        <li>✔ Solar companies seeking partnerships</li>
+        <li>✔ Homeowners researching solar products</li>
+        <li>✔ Farmers exploring solar water pumps</li>
+      </ul>
+    </div>
+
+    <!-- Why advertise -->
+    <div class="sidebar-widget">
+      <h4>📈 Why advertise with us</h4>
+      <ul class="sidebar-links">
+        <li><a href="#">🇰🇪 Kenya-wide audience — all 47 counties</a></li>
+        <li><a href="#">🎯 Niche solar &amp; energy sector targeting</a></li>
+        <li><a href="#">⚡ Fast approval — live within 48 hours</a></li>
+        <li><a href="#">💬 Direct link to your website</a></li>
+        <li><a href="#">🔒 No bots — real, active users only</a></li>
+      </ul>
+    </div>
+
+    <!-- Ad placements guide -->
+    <div class="sidebar-widget">
+      <h4>📐 Placement guide</h4>
+      <table style="width:100%; font-size:.82rem; border-collapse:collapse;">
+        <tr style="border-bottom:1px solid var(--border);">
+          <th style="text-align:left; padding:5px 0; font-weight:700;">Placement</th>
+          <th style="text-align:left; padding:5px 0; font-weight:700;">Pages</th>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:6px 0;">Sidebar</td>
+          <td style="padding:6px 0; color:var(--text-muted);">Register, Blog, Newsletter</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:6px 0;">Banner</td>
+          <td style="padding:6px 0; color:var(--text-muted);">Home, Browse jobs</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0;">Footer</td>
+          <td style="padding:6px 0; color:var(--text-muted);">All pages</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Quick links -->
+    <div class="sidebar-widget">
+      <h4>Quick links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.company_directory') }}">🏢 Solar companies directory</a></li>
+        <li><a href="{{ url_for('main.blog') }}">📰 Solar Energy Blog</a></li>
+        <li><a href="{{ url_for('main.newsletter') }}">📩 Newsletter</a></li>
+        <li><a href="{{ url_for('main.contact') }}">✉ Contact us</a></li>
+      </ul>
+    </div>
+
+  </aside><!-- /sidebar -->
+
+</div><!-- /content-with-sidebar -->
+
+{% endblock %}

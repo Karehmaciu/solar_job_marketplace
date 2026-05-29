@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard · OGEAT{% endblock %}
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-user-shield"></i> Admin Console</span>
+    <h1>Approval and oversight center</h1>
+    <p>Review every client, technician, job, ad, and company submission from one admin workspace.</p>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+{% set pending_clients = clients | selectattr('client_profile') | rejectattr('is_suspended') | rejectattr('client_profile.is_vetted') | list %}
+{% set pending_technicians = technicians | selectattr('status.value', 'equalto', 'pending') | list %}
+{% set pending_jobs = jobs | selectattr('status.value', 'equalto', 'pending') | list %}
+{% set pending_ads = ads | selectattr('status.value', 'equalto', 'pending') | list %}
+{% set pending_companies = companies | selectattr('status.value', 'equalto', 'pending') | list %}
+
+<div class="admin-shell">
+<div class="actions" style="margin-bottom:1.5rem;">
+  <a class="button secondary" href="{{ url_for('main.admin_audit_logs') }}">Audit logs</a>
+  <a class="button secondary" href="{{ url_for('main.admin_subscribers') }}">Subscribers</a>
+  <a class="button secondary" href="{{ url_for('main.admin_ads') }}">Ads</a>
+  <a class="button secondary" href="{{ url_for('main.admin_companies') }}">Companies</a>
+</div>
+
+<section class="admin-overview-grid">
+  <div class="card admin-stat-card">
+    <span class="admin-stat-label">Clients awaiting approval</span>
+    <strong class="admin-stat-value">{{ pending_clients|length }}</strong>
+    <p class="muted">{{ clients|length }} total client accounts</p>
+  </div>
+  <div class="card admin-stat-card">
+    <span class="admin-stat-label">Technicians awaiting review</span>
+    <strong class="admin-stat-value">{{ pending_technicians|length }}</strong>
+    <p class="muted">{{ technicians|length }} technician records</p>
+  </div>
+  <div class="card admin-stat-card">
+    <span class="admin-stat-label">Jobs pending approval</span>
+    <strong class="admin-stat-value">{{ pending_jobs|length }}</strong>
+    <p class="muted">{{ jobs|length }} submitted jobs</p>
+  </div>
+  <div class="card admin-stat-card">
+    <span class="admin-stat-label">Ads pending review</span>
+    <strong class="admin-stat-value">{{ pending_ads|length }}</strong>
+    <p class="muted">{{ ads|length }} advertising requests</p>
+  </div>
+  <div class="card admin-stat-card">
+    <span class="admin-stat-label">Companies pending review</span>
+    <strong class="admin-stat-value">{{ pending_companies|length }}</strong>
+    <p class="muted">{{ companies|length }} company listings</p>
+  </div>
+  <div class="card admin-stat-card admin-stat-card--accent">
+    <span class="admin-stat-label">Recent payments tracked</span>
+    <strong class="admin-stat-value">{{ payments|length }}</strong>
+    <p class="muted">Latest M-Pesa payment records</p>
+  </div>
+</section>
+
+<section class="admin-panel-grid">
+  <div class="card admin-panel-card">
+    <div class="admin-panel-head">
+      <div>
+        <span class="badge badge-pending">Priority queue</span>
+        <h2>Pending approvals</h2>
+      </div>
+      <span class="muted">Immediate action items</span>
+    </div>
+    <div class="admin-queue-list">
+      <div class="admin-queue-row">
+        <div>
+          <strong>Client accounts</strong>
+          <p class="muted">Approve client access before dashboards and posting unlock.</p>
+        </div>
+        <span class="badge badge-pending">{{ pending_clients|length }}</span>
+      </div>
+      <div class="admin-queue-row">
+        <div>
+          <strong>Technician verification</strong>
+          <p class="muted">Check licence documents and service credentials.</p>
+        </div>
+        <span class="badge badge-pending">{{ pending_technicians|length }}</span>
+      </div>
+      <div class="admin-queue-row">
+        <div>
+          <strong>Job moderation</strong>
+          <p class="muted">Approve submitted jobs before they appear to technicians.</p>
+        </div>
+        <span class="badge badge-pending">{{ pending_jobs|length }}</span>
+      </div>
+      <div class="admin-queue-row">
+        <div>
+          <strong>Advertising requests</strong>
+          <p class="muted">Review company promos before they go live.</p>
+        </div>
+        <span class="badge badge-pending">{{ pending_ads|length }}</span>
+      </div>
+      <div class="admin-queue-row">
+        <div>
+          <strong>Company listings</strong>
+          <p class="muted">Approve directory submissions before public listing.</p>
+        </div>
+        <span class="badge badge-pending">{{ pending_companies|length }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card admin-panel-card">
+    <div class="admin-panel-head">
+      <div>
+        <span class="badge badge-approved">Admin tools</span>
+        <h2>Operations view</h2>
+      </div>
+      <span class="muted">Core oversight links</span>
+    </div>
+    <div class="admin-tool-links">
+      <a href="{{ url_for('main.admin_audit_logs') }}">Open audit log review</a>
+      <a href="{{ url_for('main.admin_subscribers') }}">Manage subscribers</a>
+      <a href="{{ url_for('main.admin_ads') }}">Open advertising queue</a>
+      <a href="{{ url_for('main.admin_companies') }}">Open company directory approvals</a>
+    </div>
+  </div>
+</section>
+
+<h2>Clients</h2>
+<div class="table-wrap"><table><tr><th>Name</th><th>Location</th><th>Status</th><th></th></tr>
+{% for client in clients %}
+  {% set client_status = 'suspended' if client.is_suspended else 'approved' if client.client_profile and client.client_profile.is_vetted else 'pending' %}
+  <tr>
+    <td>
+      <strong>{{ client.full_name }}</strong><br>
+      <span class="muted">{{ client.email }}</span>
+    </td>
+    <td>
+      {% if client.client_profile %}
+        {{ client.client_profile.county }} · {{ client.client_profile.town }}
+      {% else %}
+        -
+      {% endif %}
+    </td>
+    <td><span class="badge badge-{{ client_status }}">{{ client_status|title }}</span></td>
+    <td><a href="{{ url_for('main.admin_client', user_id=client.id) }}">Review</a></td>
+  </tr>
+{% endfor %}
+</table></div>
+
+<h2>Technicians</h2>
+<div class="table-wrap"><table><tr><th>Name</th><th>License</th><th>Service areas</th><th>Status</th><th></th></tr>
+{% for tech in technicians %}
+  <tr>
+    <td><strong>{{ tech.user.full_name }}</strong><br><span class="muted">{{ tech.user.email }}</span></td>
+    <td>{{ tech.license_class }} · {{ tech.epra_license_number }}</td>
+    <td>{{ tech.service_areas }}</td>
+    <td><span class="badge badge-{{ tech.status.value }}">{{ tech.status.value|title }}</span></td>
+    <td><a href="{{ url_for('main.admin_technician', profile_id=tech.id) }}">Review</a></td>
+  </tr>
+{% endfor %}
+</table></div>
+
+<h2>Jobs</h2>
+<div class="table-wrap"><table><tr><th>Title</th><th>Client</th><th>County</th><th>Status</th><th></th></tr>
+{% for job in jobs %}
+  <tr>
+    <td><strong>{{ job.title }}</strong><br><span class="muted">{{ job.job_type }}</span></td>
+    <td>{{ job.client.full_name }}</td>
+    <td>{{ job.county }}</td>
+    <td><span class="badge badge-{{ job.status.value }}">{{ job.status.value|title }}</span></td>
+    <td><a href="{{ url_for('main.admin_job', job_id=job.id) }}">Review</a></td>
+  </tr>
+{% endfor %}
+</table></div>
+
+<h2>Advertising requests</h2>
+<div class="table-wrap"><table><tr><th>Company</th><th>Placement</th><th>Status</th><th></th></tr>
+{% for ad in ads %}
+  <tr>
+    <td><strong>{{ ad.company_name }}</strong><br><span class="muted">{{ ad.contact_email }}</span></td>
+    <td>{{ ad.ad_placement|title }}</td>
+    <td><span class="badge badge-{{ ad.status.value }}">{{ ad.status.value|title }}</span></td>
+    <td><a href="{{ url_for('main.admin_ad_review', ad_id=ad.id) }}">Review</a></td>
+  </tr>
+{% endfor %}
+</table></div>
+
+<h2>Company listings</h2>
+<div class="table-wrap"><table><tr><th>Company</th><th>Counties served</th><th>Status</th><th></th></tr>
+{% for company in companies %}
+  <tr>
+    <td><strong>{{ company.company_name }}</strong><br><span class="muted">{{ company.contact_email }}</span></td>
+    <td>{{ company.counties_served }}</td>
+    <td><span class="badge badge-{{ company.status.value }}">{{ company.status.value|title }}</span></td>
+    <td><a href="{{ url_for('main.admin_company_review', company_id=company.id) }}">Review</a></td>
+  </tr>
+{% endfor %}
+</table></div>
+
+<h2>Recent payments</h2>
+<div class="table-wrap"><table><tr><th>User</th><th>Amount</th><th>Status</th><th>Receipt</th></tr>
+{% for payment in payments %}
+  <tr>
+    <td>{{ payment.user.full_name }}</td>
+    <td>KES {{ payment.amount }}</td>
+    <td><span class="badge badge-{{ payment.status.value }}">{{ payment.status.value|title }}</span></td>
+    <td>{{ payment.mpesa_receipt_number or "-" }}</td>
+  </tr>
+{% endfor %}
+</table></div>
+</div>
+{% endblock %}

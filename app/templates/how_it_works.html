@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}How It Works · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-circle-info"></i> How It Works</span>
+    <h1>How it works</h1>
+    <p>Simple steps to connect licensed, professional solar technicians with clients across Kenya — free, verified, and admin-protected.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-3">
+  <div class="card">
+    <span class="badge">Step 1</span>
+    <h3>Clients create an account</h3>
+    <p>Register with your location details, post a solar job describing what you need, fill the load sheet calculator, and submit for admin approval.</p>
+    <a class="button" href="{{ url_for('main.register_client') }}">Create client account</a>
+  </div>
+  <div class="card">
+    <span class="badge">Step 2</span>
+    <h3>Technicians create an account</h3>
+    <p>Register with your professional license details, upload your license document, choose service areas, and wait for admin verification.</p>
+    <a class="button" href="{{ url_for('main.register_technician') }}">Create technician account</a>
+  </div>
+  <div class="card">
+    <span class="badge">Step 3</span>
+    <h3>Admin protects both sides</h3>
+    <p>Our admin team reviews every job, license document, payment, and account before sensitive details are released to either party.</p>
+  </div>
+</div>
+
+<section class="showcase-image-section">
+  <h2>Power your home with solar energy</h2>
+  <p class="muted">Solar energy transforms communities — from studying by candlelight to learning in a bright, green solar-powered home.</p>
+  <div class="before-after-grid">
+    <div class="before-after-card">
+      <span class="before-after-label before-label">Before solar</span>
+      <img src="{{ url_for('static', filename='images/solar-children-before.png') }}" alt="Children without solar access" loading="lazy">
+    </div>
+    <div class="before-after-card">
+      <span class="before-after-label after-label">With solar</span>
+      <img src="{{ url_for('static', filename='images/solar-children-after.png') }}" alt="Children learning with solar power" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="card" style="margin-top:2rem;">
+  <h3>For solar companies</h3>
+  <p>Solar companies can add their business to our trusted directory. All company listings are reviewed by our admin team before going live. You can also advertise your products and services to our growing audience of solar professionals and clients.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('main.add_company') }}">Add your company</a>
+    <a class="button secondary" href="{{ url_for('main.advertise') }}">Advertise with us</a>
+  </div>
+</div>
+
+<section class="showcase-image-section" style="margin-top:2.5rem;">
+  <h2>Complete off-grid solar systems</h2>
+  <p class="muted">From solar panels and batteries to inverters, pumps, and charge controllers — our verified technicians handle every component your home needs.</p>
+  <img src="{{ url_for('static', filename='images/solar-appliances.png') }}" alt="Complete off-grid solar system with appliances" loading="lazy" class="showcase-img">
+</section>
+{% endblock %}

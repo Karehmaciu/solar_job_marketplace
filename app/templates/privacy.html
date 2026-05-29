@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-shield-halved"></i> Legal</span>
+    <h1>Privacy policy</h1>
+    <p>Last updated: May 2026 &nbsp;·&nbsp; Your data, your rights, our responsibilities.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card legal-content">
+  <p><strong>Last updated:</strong> May 2026</p>
+  <p>Off Grid Energy Alternative Technologies ("OGEAT", "we", "us") is committed to protecting your personal data in accordance with the Kenya Data Protection Act, 2019 (Act No. 24 of 2019) and applicable regulations.</p>
+
+  <h3>1. Data controller</h3>
+  <p>Off Grid Energy Alternative Technologies is the data controller for personal data collected through this platform. Contact: <a href="mailto:elecsolar@gmail.com">elecsolar@gmail.com</a>.</p>
+
+  <h3>2. Data we collect</h3>
+  <p><strong>Account registration:</strong> Full name, email address, phone number, county, town, and area. Technicians also provide their professional license number, license class, service areas, skills, and experience.</p>
+  <p><strong>Job postings:</strong> Job details including location, budget, urgency, and description. Exact locations are stored securely and only shared with approved parties.</p>
+  <p><strong>Payments:</strong> The platform is currently free. No payment data is collected at this time. If payment processing is introduced in the future, this policy will be updated.</p>
+  <p><strong>Uploaded documents:</strong> Professional license documents (PDF, JPG, PNG) are stored in private, encrypted storage accessible only to platform administrators.</p>
+  <p><strong>Email subscriptions:</strong> Email address and optional name for newsletter subscribers.</p>
+  <p><strong>Company listings:</strong> Company name, contact details, and business information for directory listings.</p>
+  <p><strong>Usage data:</strong> IP address, browser type, pages visited, and session duration for security and analytics purposes.</p>
+
+  <h3>3. How we use your data</h3>
+  <p>We process your personal data for the following purposes: to provide and operate the marketplace platform, to verify technician credentials and licenses, to match clients with qualified technicians, to send platform notifications and updates (if subscribed), to comply with legal obligations, and to prevent fraud and maintain platform security.</p>
+
+  <h3>4. Legal basis for processing</h3>
+  <p>We process your data based on: your consent (registration, subscription), performance of a contract (service delivery), legitimate interest (security, fraud prevention), and legal obligation (regulatory compliance with Kenyan energy law and Kenya Revenue Authority).</p>
+
+  <h3>5. Data sharing</h3>
+  <p>We do not sell your personal data. We share data only with: relevant regulatory bodies (when legally required for license verification), law enforcement (when legally required), and platform administrators (for verification and support).</p>
+
+  <h3>6. Data retention</h3>
+  <p>Account data is retained for the duration of your account plus 3 years after deletion for legal compliance. Audit logs are retained for 5 years. You may request deletion of your data subject to legal retention requirements.</p>
+
+  <h3>7. Your rights</h3>
+  <p>Under the Kenya Data Protection Act, you have the right to: access your personal data, correct inaccurate data, request deletion of your data (subject to legal retention), object to processing, and data portability. To exercise these rights, contact <a href="mailto:elecsolar@gmail.com">elecsolar@gmail.com</a>.</p>
+
+  <h3>8. Data security</h3>
+  <p>We implement appropriate technical and organisational measures including: encrypted connections (HTTPS/TLS), secure password hashing, CSRF protection, rate limiting, private file storage for sensitive documents, and audit logging of all sensitive actions.</p>
+
+  <h3>9. Cookies</h3>
+  <p>We use cookies as described in our <a href="{{ url_for('main.cookie_policy') }}">cookie policy</a>.</p>
+
+  <h3>10. Changes to this policy</h3>
+  <p>We may update this policy from time to time. Changes will be posted on this page with an updated date. Continued use of the platform after changes constitutes acceptance.</p>
+
+  <h3>11. Contact and complaints</h3>
+  <p>For privacy enquiries or complaints: <a href="mailto:elecsolar@gmail.com">elecsolar@gmail.com</a>. You may also lodge a complaint with the Office of the Data Protection Commissioner, Republic of Kenya.</p>
+</div>
+{% endblock %}

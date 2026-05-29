@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% block title %}Frequently Asked Questions · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+    <h1>Frequently asked questions</h1>
+    <p>Everything you need to know about OGEAT — for clients, technicians, and companies.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="content-with-sidebar">
+
+  <!-- Main FAQ content -->
+  <div class="content-main">
+
+    {# ── Section: General ── #}
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.1rem; color:var(--brand-dark); margin:0 0 16px; display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-globe" style="color:var(--gold);"></i> General
+      </h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>What is OGEAT?</summary>
+          <p>OGEAT (Off Grid Energy Alternative Technologies) is Kenya's dedicated marketplace connecting clients who need solar energy work with licensed, EPRA-verified solar technicians across all 47 counties. We verify every technician's licence before they can apply for jobs.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is OGEAT free to use?</summary>
+          <p>Creating an account, posting jobs, and browsing technicians is free. OGEAT earns through optional advertising packages for solar companies and service providers.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which areas does OGEAT cover?</summary>
+          <p>OGEAT covers all 47 counties of Kenya. When posting a job or registering as a technician, you select the specific county and town so we can match you with the right people nearby.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I contact OGEAT support?</summary>
+          <p>Use our <a href="{{ url_for('main.contact') }}">contact page</a> to send a message. We aim to respond within 48 working hours.</p>
+        </details>
+
+      </div>
+    </div>
+
+    {# ── Section: For clients ── #}
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.1rem; color:var(--brand-dark); margin:0 0 16px; display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-bolt" style="color:var(--gold);"></i> For clients
+      </h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>How do I post a solar job?</summary>
+          <p><a href="{{ url_for('main.register_client') }}">Register as a client</a>, verify your email address, then click <strong>Post solar job</strong> in your dashboard. Fill in the job type, county, urgency, and a description. Your job goes to admin review before appearing to technicians — this usually takes a few hours.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I post jobs without an account?</summary>
+          <p>No — a free client account is required so we can match applicants back to your job and protect your contact details until you are ready to share them.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is my exact address kept private?</summary>
+          <p>Only the public area (e.g. "Westlands, Nairobi") is visible to technicians before you choose to release your contact details. Your precise address is never published on the platform.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I search for technicians directly?</summary>
+          <p>After logging in as a client, go to <strong>Dashboard → Search technicians</strong>. You can filter by county, skill, and licence class.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I leave a review for a technician?</summary>
+          <p>Open your client dashboard, find the job the technician applied for, expand the <strong>Applicants</strong> list, and click <strong>Leave review</strong> next to their name. You can rate them 1–5 stars and add a comment. Each technician can only be reviewed once per job.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the load calculator?</summary>
+          <p>After posting a job, you can open a Load Sheet to list all the appliances you want to power (TV, fridge, lights, etc.), their wattage, and how many hours a day they run. OGEAT estimates the solar system size you need — helpful to share with technicians quoting for the job.</p>
+        </details>
+
+      </div>
+    </div>
+
+    {# ── Section: For technicians ── #}
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.1rem; color:var(--brand-dark); margin:0 0 16px; display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-wrench" style="color:var(--gold);"></i> For technicians
+      </h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>How do I register as a technician?</summary>
+          <p>Click <strong>Join as technician</strong> in the navigation bar or go to <a href="{{ url_for('main.register_technician') }}">the registration page</a>. You need your full name, contact details, EPRA licence number, licence class (T1/T2/T3), service areas, skills, and a copy of your licence document (PDF, JPG, or PNG).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is EPRA and why do I need a licence?</summary>
+          <p>EPRA is the Energy and Petroleum Regulatory Authority of Kenya. All solar installation professionals must hold a valid EPRA licence. OGEAT verifies every technician's licence before approving their profile — this protects clients and upholds industry standards.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How long does profile verification take?</summary>
+          <p>Our admin team typically reviews licence documents within 1–2 business days. You'll receive an email once your profile is approved or if we need more information.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I apply for jobs while my profile is pending?</summary>
+          <p>No — you must be verified before browsing or applying for jobs. This ensures clients only receive applications from confirmed licensed professionals.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I apply for a job?</summary>
+          <p>Once verified, go to <a href="{{ url_for('main.browse_jobs') }}">Browse jobs</a>, find a job that matches your skills and county, and click <strong>Apply</strong>. Write a short message to the client explaining your qualifications and approach.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How will I be rated?</summary>
+          <p>Clients can leave a 1–5 star review with a comment after each job. Your average rating is displayed on your profile card in the technician directory, helping future clients make informed choices.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I get a PDF report of a job?</summary>
+          <p>PDF job reports are available to clients for their own jobs. If a client shares a report with you, it contains the load sheet calculations and system sizing estimates for the work.</p>
+        </details>
+
+      </div>
+    </div>
+
+    {# ── Section: For companies ── #}
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.1rem; color:var(--brand-dark); margin:0 0 16px; display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-building" style="color:var(--gold);"></i> For solar companies
+      </h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>How do I list my company on OGEAT?</summary>
+          <p>Go to <a href="{{ url_for('main.add_company') }}">Add your company</a> and fill in your company details, services, counties served, and contact information. Submissions are reviewed by our admin team before going live in the <a href="{{ url_for('main.company_directory') }}">solar company directory</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is the company directory listing free?</summary>
+          <p>Basic listings in the directory are free. For premium visibility — banner ads, featured placement, and sponsored listings — see our <a href="{{ url_for('main.advertise') }}">advertising packages</a>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How does advertising on OGEAT work?</summary>
+          <p>Fill in the <a href="{{ url_for('main.advertise') }}">advertising request form</a>. An OGEAT team member will contact you with available placements and pricing. Ads appear on the job board, technician search, login page, and other high-traffic pages.</p>
+        </details>
+
+      </div>
+    </div>
+
+    {# ── Section: Privacy & security ── #}
+    <div class="card">
+      <h2 style="font-size:1.1rem; color:var(--brand-dark); margin:0 0 16px; display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-shield-halved" style="color:var(--gold);"></i> Privacy &amp; security
+      </h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>How is my personal data protected?</summary>
+          <p>Phone numbers, exact addresses, and licence documents are stored securely and never displayed publicly. Read our full <a href="{{ url_for('main.privacy') }}">privacy policy</a> for details.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I delete my account?</summary>
+          <p>Yes. Contact us through the <a href="{{ url_for('main.contact') }}">contact page</a> to request account deletion. We process deletion requests within 14 days in accordance with Kenyan data protection law.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What cookies does OGEAT use?</summary>
+          <p>We use strictly necessary session cookies to keep you logged in, and optional analytics cookies to improve the platform. See our <a href="{{ url_for('main.cookie_policy') }}">cookie policy</a> for full details.</p>
+        </details>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-widget sidebar-widget--mint">
+      <h4><i class="fa-solid fa-bolt" style="margin-right:6px;"></i>Quick actions</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.register_client') }}"><i class="fa-solid fa-plus" style="color:var(--gold); width:16px;"></i> Post a solar job</a></li>
+        <li><a href="{{ url_for('main.register_technician') }}"><i class="fa-solid fa-wrench" style="color:var(--gold); width:16px;"></i> Join as a technician</a></li>
+        <li><a href="{{ url_for('main.browse_jobs') }}"><i class="fa-solid fa-briefcase" style="color:var(--gold); width:16px;"></i> Browse open jobs</a></li>
+        <li><a href="{{ url_for('main.company_directory') }}"><i class="fa-solid fa-building" style="color:var(--gold); width:16px;"></i> Solar company directory</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-widget sidebar-widget--amber">
+      <h4><i class="fa-solid fa-circle-question" style="margin-right:6px;"></i>Still have questions?</h4>
+      <p style="font-size:.88rem; margin:0 0 12px;">Can't find the answer you need? Get in touch with the OGEAT team directly.</p>
+      <a class="button" href="{{ url_for('main.contact') }}" style="width:100%; justify-content:center;">Contact us</a>
+    </div>
+
+    <div class="sidebar-widget">
+      <h4>Useful links</h4>
+      <ul class="sidebar-links">
+        <li><a href="{{ url_for('main.how_it_works') }}"><i class="fa-solid fa-circle-info" style="color:var(--gold); width:16px;"></i> How it works</a></li>
+        <li><a href="{{ url_for('main.about') }}"><i class="fa-solid fa-sun" style="color:var(--gold); width:16px;"></i> About OGEAT</a></li>
+        <li><a href="{{ url_for('main.privacy') }}"><i class="fa-solid fa-shield-halved" style="color:var(--gold); width:16px;"></i> Privacy policy</a></li>
+        <li><a href="{{ url_for('main.terms') }}"><i class="fa-solid fa-file-contract" style="color:var(--gold); width:16px;"></i> Terms of service</a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+</div>
+{% endblock %}

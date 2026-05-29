@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}OGEAT — Kenya's Solar Jobs Marketplace{% endblock %}
+{% block og_title %}Off Grid Energy Alternative Technologies — Kenya's Solar Jobs Platform{% endblock %}
+{% block content %}
+</div><!-- close base container so hero goes full-width -->
+
+<!-- ══════════════════════════════════════════════════════════════════
+     HERO — full-width, hero-technician.jpg background
+══════════════════════════════════════════════════════════════════ -->
+<section class="hero hero-image" style="position:relative; overflow:hidden; min-height:640px; background:linear-gradient(135deg, rgba(9, 42, 29, .82) 0%, rgba(19, 117, 71, .60) 100%), url('{{ url_for('static', filename='images/maina-solar2.jpg') }}') center center / cover no-repeat;">
+  <!-- dark gradient overlay already in CSS .hero-image -->
+  <div class="hero-inner" style="max-width:760px;">
+    <span style="display:inline-block; background:rgba(245,158,11,.18); color:#f59e0b; font-weight:700; font-size:.82rem; padding:6px 20px; border-radius:999px; margin-bottom:14px; letter-spacing:.05em; text-transform:uppercase;">🇰🇪 Kenya's #1 Solar Jobs Platform</span>
+    <h1 class="hero-brand" style="font-size:clamp(2.4rem,6vw,4.6rem);">
+      Power Your Future<br>with <span style="color:#f2b705;">Solar Energy</span>
+    </h1>
+    <p class="hero-desc" style="max-width:560px;">
+      OGEAT connects homeowners, businesses, and institutions with
+      <strong>licensed, verified solar technicians</strong> across all 47 Kenyan counties —
+      installations, repairs, batteries, inverters, pumps and inspections.
+    </p>
+    <div class="actions hero-actions" style="gap:14px; flex-wrap:wrap; margin-top:8px;">
+      <a class="button" href="{{ url_for('main.register_client') }}" style="font-size:1rem; padding:12px 28px; background:#f59e0b; color:#17211b;">
+        ⚡ Post a Solar Job
+      </a>
+      <a class="button hero-outline" href="{{ url_for('main.register_technician') }}" style="font-size:1rem; padding:12px 28px;">
+        🔧 Join as Technician
+      </a>
+    </div>
+  </div>
+
+  <!-- floating stat chips -->
+  <div style="position:absolute; bottom:28px; left:clamp(16px,4vw,56px); display:flex; gap:12px; flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,.15); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:999px; padding:6px 18px; font-size:.85rem; font-weight:700;">
+      🗺️ All 47 Counties
+    </span>
+    <span style="background:rgba(255,255,255,.15); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:999px; padding:6px 18px; font-size:.85rem; font-weight:700;">
+      ✅ Verified Professionals
+    </span>
+    <span style="background:rgba(255,255,255,.15); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:999px; padding:6px 18px; font-size:.85rem; font-weight:700;">
+      🆓 Free to Use
+    </span>
+    {% if open_jobs > 0 %}
+    <span style="background:rgba(242,183,5,.25); backdrop-filter:blur(6px); border:1px solid rgba(242,183,5,.6); color:#f2b705; border-radius:999px; padding:6px 18px; font-size:.85rem; font-weight:700;">
+      💼 {{ open_jobs }} Open Job{{ 's' if open_jobs != 1 }}
+    </span>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════════════════════
+     GATEWAY CARDS — all main pages at a glance
+══════════════════════════════════════════════════════════════════ -->
+<section style="margin-top:2.8rem;">
+  <h2 style="text-align:center; margin-bottom:.4rem;">Everything you need, in one place</h2>
+  <p class="muted" style="text-align:center; max-width:560px; margin:0 auto 2rem;">
+    Whether you need solar work done, you're a technician looking for jobs, or a company wanting to grow — OGEAT is your platform.
+  </p>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
+
+    <!-- Post a job -->
+    <a href="{{ url_for('main.register_client') }}" class="card" style="text-decoration:none; display:flex; flex-direction:column; gap:10px; background:#fffbeb; border:1px solid #fde68a; transition:box-shadow .2s, transform .2s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(0,0,0,.1)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow=''; this.style.transform=''">
+      <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+      <h3 style="margin:0; font-size:1.1rem; color:#111827; text-align:center;">Post a Solar Job</h3>
+      <p style="margin:0; font-size:.9rem; color:var(--muted); flex:1; text-align:center;">Need panels installed, a battery replaced, or an inverter serviced? Post your job and let verified technicians apply.</p>
+      <span style="color:var(--gold); font-weight:700; font-size:.9rem; text-align:center;">Register as client →</span>
+    </a>
+
+    <!-- Browse jobs -->
+    <a href="{{ url_for('main.browse_jobs') }}" class="card" style="text-decoration:none; display:flex; flex-direction:column; gap:10px; background:#eff6ff; border:1px solid #bfdbfe; transition:box-shadow .2s, transform .2s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(0,0,0,.1)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow=''; this.style.transform=''">
+      <div class="icon-box"><i class="fa-solid fa-briefcase"></i></div>
+      <h3 style="margin:0; font-size:1.1rem; color:#111827; text-align:center;">Browse Open Jobs</h3>
+      <p style="margin:0; font-size:.9rem; color:var(--muted); flex:1; text-align:center;">Technicians — explore available solar jobs near you. Filter by county, job type, and urgency.</p>
+      <span style="color:var(--gold); font-weight:700; font-size:.9rem; text-align:center;">View jobs →</span>
+    </a>
+
+    <!-- Join as technician -->
+    <a href="{{ url_for('main.register_technician') }}" class="card" style="text-decoration:none; display:flex; flex-direction:column; gap:10px; background:#f0fdf4; border:1px solid #bbf7d0; transition:box-shadow .2s, transform .2s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(0,0,0,.1)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow=''; this.style.transform=''">
+      <div class="icon-box"><i class="fa-solid fa-wrench"></i></div>
+      <h3 style="margin:0; font-size:1.1rem; color:#111827; text-align:center;">Join as a Technician</h3>
+      <p style="margin:0; font-size:.9rem; color:var(--muted); flex:1; text-align:center;">Are you a licensed solar professional? Create a profile, upload your credentials, and start receiving job applications.</p>
+      <span style="color:var(--gold); font-weight:700; font-size:.9rem; text-align:center;">Register free →</span>
+    </a>
+
+    <!-- Solar companies -->
+    <a href="{{ url_for('main.company_directory') }}" class="card" style="text-decoration:none; display:flex; flex-direction:column; gap:10px; background:#faf5ff; border:1px solid #e9d5ff; transition:box-shadow .2s, transform .2s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(0,0,0,.1)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow=''; this.style.transform=''">
+      <div class="icon-box"><i class="fa-solid fa-building"></i></div>
+      <h3 style="margin:0; font-size:1.1rem; color:#111827; text-align:center;">Solar Companies</h3>
+      <p style="margin:0; font-size:.9rem; color:var(--muted); flex:1; text-align:center;">Browse our directory of verified solar companies operating across Kenya. Find suppliers, installers, and distributors.</p>
+      <span style="color:var(--gold); font-weight:700; font-size:.9rem; text-align:center;">View directory →</span>
+    </a>
+
+    <!-- How it works -->
+    <a href="{{ url_for('main.how_it_works') }}" class="card" style="text-decoration:none; display:flex; flex-direction:column; gap:10px; background:#fef2f2; border:1px solid #fecaca; transition:box-shadow .2s, transform .2s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(0,0,0,.1)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow=''; this.style.transform=''">
+      <div class="icon-box"><i class="fa-solid fa-circle-info"></i></div>
+      <h3 style="margin:0; font-size:1.1rem; color:#111827; text-align:center;">How It Works</h3>
+      <p style="margin:0; font-size:.9rem; color:var(--muted); flex:1; text-align:center;">Learn how our platform connects clients with technicians — from job posting to completion. Simple, safe, and free.</p>
+      <span style="color:var(--gold); font-weight:700; font-size:.9rem; text-align:center;">Learn more →</span>
+    </a>
+
+    <!-- Blog -->
+    <a href="{{ url_for('main.blog') }}" class="card" style="text-decoration:none; display:flex; flex-direction:column; gap:10px; background:#f0fdfa; border:1px solid #99f6e4; transition:box-shadow .2s, transform .2s;" onmouseover="this.style.boxShadow='0 8px 28px rgba(0,0,0,.1)'; this.style.transform='translateY(-3px)'" onmouseout="this.style.boxShadow=''; this.style.transform=''">
+      <div class="icon-box"><i class="fa-solid fa-newspaper"></i></div>
+      <h3 style="margin:0; font-size:1.1rem; color:#111827; text-align:center;">Solar Blog</h3>
+      <p style="margin:0; font-size:.9rem; color:var(--muted); flex:1; text-align:center;">Tips, guides, and solar industry news for Kenya. From off-grid design to battery maintenance and load calculations.</p>
+      <span style="color:var(--gold); font-weight:700; font-size:.9rem; text-align:center;">Read articles →</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     HOW IT WORKS — 3 steps
+══════════════════════════════════════════════════════════════════ -->
+<section style="margin-top:3.5rem;">
+  <h2 style="text-align:center; margin-bottom:.4rem;">Get solar work done in 3 steps</h2>
+  <p class="muted" style="text-align:center; max-width:480px; margin:0 auto 2.2rem;">No complicated process — post your job, a technician applies, and you get it done.</p>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; counter-reset:steps;">
+    <div class="card" style="text-align:center; padding:32px 24px; background:#fffbeb; border:1px solid #fde68a;">
+      <div class="icon-box" style="margin-bottom:14px;"><i class="fa-solid fa-pen-to-square"></i></div>
+      <div style="font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); margin-bottom:6px;">Step 1</div>
+      <h3 style="font-size:1.05rem; margin-bottom:8px; color:#111827;">Post your job</h3>
+      <p style="margin:0; font-size:.88rem; color:var(--muted);">Register as a client and describe the solar work you need — location, type, budget and urgency.</p>
+    </div>
+    <div class="card" style="text-align:center; padding:32px 24px; background:#fffbeb; border:1px solid #fde68a;">
+      <div class="icon-box" style="margin-bottom:14px;"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <div style="font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); margin-bottom:6px;">Step 2</div>
+      <h3 style="font-size:1.05rem; margin-bottom:8px; color:#111827;">Technicians apply</h3>
+      <p style="margin:0; font-size:.88rem; color:var(--muted);">Verified, licensed technicians in your county see your job and submit applications with their experience and availability.</p>
+    </div>
+    <div class="card" style="text-align:center; padding:32px 24px; background:#fffbeb; border:1px solid #fde68a;">
+      <div class="icon-box" style="margin-bottom:14px;"><i class="fa-solid fa-circle-check"></i></div>
+      <div style="font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); margin-bottom:6px;">Step 3</div>
+      <h3 style="font-size:1.05rem; margin-bottom:8px; color:#111827;">Get it done</h3>
+      <p style="margin:0; font-size:.88rem; color:var(--muted);">Review applicants, contact your chosen technician, and get your solar system installed or repaired.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:1.8rem;">
+    <a class="button" href="{{ url_for('main.how_it_works') }}">See full details →</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SPLIT SECTION — solar system visual
+══════════════════════════════════════════════════════════════════ -->
+<section class="split-section" style="margin-top:3.5rem;">
+  <div class="split-image">
+    <img src="{{ url_for('static', filename='images/technician-rooftop.jpg') }}" alt="Licensed solar technician installing panels on a rooftop in Kenya" loading="lazy" style="object-position: center top;">
+  </div>
+  <div class="split-text">
+    <span class="badge" style="margin-bottom:14px;">Why OGEAT</span>
+    <h2 style="margin-bottom:12px;">Kenya's most trusted solar jobs network</h2>
+    <p style="margin-bottom:18px; color:var(--muted);">We built OGEAT because finding a reliable, licensed solar technician in Kenya was too hard. Now it's one platform, one search, one job post — and Kenya's best solar professionals come to you.</p>
+    <ul class="check-list" style="margin-bottom:24px;">
+      <li>✔ Every technician submits license documents before going live</li>
+      <li>✔ Admin review ensures only qualified professionals are visible</li>
+      <li>✔ Your exact location and phone are kept private until you choose</li>
+      <li>✔ Works in urban centres and rural counties alike</li>
+      <li>✔ Completely free to post a job or search for work</li>
+    </ul>
+    <div class="actions" style="gap:10px;">
+      <a class="button" href="{{ url_for('main.register_client') }}">Post a job now</a>
+      <a class="button secondary" href="{{ url_for('main.register_technician') }}">Join as technician</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SERVICES — what jobs are posted
+══════════════════════════════════════════════════════════════════ -->
+<section style="margin-top:3.5rem;">
+  <h2 style="text-align:center; margin-bottom:.4rem;">Solar services covered</h2>
+  <p class="muted" style="text-align:center; max-width:500px; margin:0 auto 2rem;">From small home systems to large commercial off-grid setups — our technicians handle it all.</p>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px;">
+    {% set services = [
+      ('fa-sun',           'Panel installation','New panels, mounting, wiring'),
+      ('fa-battery-full',  'Battery systems','Lithium, AGM, lead-acid bank setup'),
+      ('fa-plug',          'Inverter service','Installation, repairs, replacements'),
+      ('fa-droplet',       'Solar pumps','Borehole, irrigation & water systems'),
+      ('fa-compass-drafting','System design','Off-grid sizing and load calculations'),
+      ('fa-magnifying-glass','Inspection','Safety audit and performance check'),
+    ] %}
+    {% for icon, title, desc in services %}
+    <div class="card" style="text-align:center; padding:22px 16px; background:#fff; transition:box-shadow .2s, transform .2s;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.boxShadow=''; this.style.transform=''">
+      <div class="icon-box" style="margin-bottom:10px;"><i class="fa-solid {{ icon }}"></i></div>
+      <h4 style="font-size:.95rem; margin:0 0 6px; color:#111827;">{{ title }}</h4>
+      <p style="font-size:.82rem; color:var(--muted); margin:0;">{{ desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     ADS (if any live)
+══════════════════════════════════════════════════════════════════ -->
+{% if ads %}
+<section style="margin-top:3rem;">
+  <div style="font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:12px;">Sponsored</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px;">
+    {% for ad in ads %}
+    <div class="card ad-card" style="display:flex; flex-direction:column; gap:8px;">
+      <p style="font-weight:800; margin:0; font-size:1rem;">{{ ad.company_name }}</p>
+      <p style="font-size:.88rem; color:var(--muted); margin:0; flex:1;">{{ (ad.description or '')[:130] }}{% if (ad.description or '')|length > 130 %}…{% endif %}</p>
+      {% if ad.website_url %}
+      <a href="{{ ad.website_url }}" target="_blank" rel="noopener" class="button" style="font-size:.85rem; padding:8px 16px; min-height:36px; align-self:flex-start;">Visit website →</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ══════════════════════════════════════════════════════════════════
+     NEWSLETTER CTA
+══════════════════════════════════════════════════════════════════ -->
+<section style="margin-top:3.5rem;">
+  <div style="max-width:560px; margin:0 auto; text-align:center;">
+    <div class="icon-box" style="margin:0 auto 16px;"><i class="fa-solid fa-envelope"></i></div>
+    <h2 style="margin-bottom:8px; color:#111827;">Stay informed on solar in Kenya</h2>
+    <p style="color:var(--muted); max-width:440px; margin:0 auto 1.5rem; font-size:.95rem;">
+      Get job alerts, solar tips, and industry news delivered to your inbox. Free, no spam, unsubscribe anytime.
+    </p>
+    <form method="post" action="{{ url_for('main.subscribe') }}" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="source" value="homepage_cta">
+      <input type="email" name="email" placeholder="Your email address" required
+             style="flex:1; min-width:200px; border:1.5px solid var(--line); border-radius:8px; padding:11px 14px; font-size:.95rem;">
+      <button type="submit" class="button" style="background:var(--gold); color:var(--ink); font-weight:800;">Subscribe free →</button>
+    </form>
+    <p style="margin:1rem 0 0; font-size:.82rem; color:var(--muted);">
+      Already subscribed? <a href="{{ url_for('main.newsletter') }}" style="color:var(--gold); font-weight:600;">Visit our newsletter page</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     ADVERTISE + ABOUT CTA row
+══════════════════════════════════════════════════════════════════ -->
+<section style="margin-top:2rem;">
+  <div class="grid" style="grid-template-columns:1fr 1fr; gap:20px;">
+    <div class="card cta-banner" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="font-size:2rem;">📣</div>
+      <h3 style="margin:0;">Advertise on OGEAT</h3>
+      <p style="color:rgba(255,255,255,.85); margin:0; font-size:.9rem; flex:1;">Reach thousands of solar clients and technicians across Kenya. Reviewed and approved by our team.</p>
+      <a class="button light" href="{{ url_for('main.advertise') }}" style="align-self:flex-start;">Get started →</a>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column; gap:10px; border-top:4px solid var(--brand);">
+      <div style="font-size:2rem;">🏢</div>
+      <h3 style="margin:0; color:var(--brand-dark);">List your solar company</h3>
+      <p style="margin:0; font-size:.9rem; color:var(--muted); flex:1;">Add your business to Kenya's solar company directory. Verified listings that clients trust.</p>
+      <a class="button" href="{{ url_for('main.add_company') }}" style="align-self:flex-start;">Add company →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     QUICK LINKS ROW — all pages
+══════════════════════════════════════════════════════════════════ -->
+<section style="margin-top:3rem; margin-bottom:1rem;">
+  <div class="card" style="background:var(--paper); border:1.5px solid var(--line);">
+    <h3 style="margin:0 0 16px; font-size:.85rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);">All pages</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      {% set all_links = [
+        (url_for('main.home'),               '🏡', 'Home'),
+        (url_for('main.how_it_works'),       '📋', 'How it works'),
+        (url_for('main.browse_jobs'),        '💼', 'Browse jobs'),
+        (url_for('main.company_directory'),  '🏢', 'Solar companies'),
+        (url_for('main.add_company'),        '➕', 'Add a company'),
+        (url_for('main.register_client'),    '⚡', 'Post a job'),
+        (url_for('main.register_technician'),'🔧', 'Join as technician'),
+        (url_for('main.blog'),               '📰', 'Blog'),
+        (url_for('main.newsletter'),         '📬', 'Newsletter'),
+        (url_for('main.advertise'),          '📣', 'Advertise'),
+        (url_for('main.contact'),            '💬', 'Contact'),
+        (url_for('main.about'),              'ℹ️',  'About'),
+        (url_for('main.login'),              '🔑', 'Log in'),
+        (url_for('main.privacy'),            '🔒', 'Privacy'),
+        (url_for('main.terms'),              '📄', 'Terms'),
+      ] %}
+      {% for href, icon, label in all_links %}
+      <a href="{{ href }}" style="display:inline-flex; align-items:center; gap:6px; padding:7px 16px; border:1.5px solid var(--line); border-radius:999px; font-size:.85rem; font-weight:600; color:var(--brand-dark); background:var(--white); text-decoration:none; transition:background .15s;"
+         onmouseover="this.style.background='var(--brand)'; this.style.color='#fff'; this.style.borderColor='var(--brand)'"
+         onmouseout="this.style.background='var(--white)'; this.style.color='var(--brand-dark)'; this.style.borderColor='var(--line)'">
+        {{ icon }} {{ label }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

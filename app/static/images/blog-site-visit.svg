@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Solar site visit illustration</title>
+  <desc id="desc">A stylized illustration of a technician reviewing a rooftop solar installation with a checklist during a field visit.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#efe2c2"/>
+      <stop offset="100%" stop-color="#d6ebe6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect y="520" width="1200" height="155" fill="#557c48"/>
+  <polygon points="130,365 470,175 815,365" fill="#6e5848"/>
+  <rect x="205" y="354" width="530" height="170" rx="18" fill="#f9f5ef"/>
+  <rect x="345" y="418" width="110" height="106" rx="12" fill="#c79d5e"/>
+  <rect x="250" y="392" width="70" height="58" rx="10" fill="#d3e2ef"/>
+  <rect x="485" y="392" width="70" height="58" rx="10" fill="#d3e2ef"/>
+  <rect x="285" y="232" width="350" height="98" rx="14" fill="#1e445d"/>
+  <path d="M355 232v98M425 232v98M495 232v98M565 232v98M285 281h350" stroke="#79d7ff" stroke-width="6" opacity=".75"/>
+  <circle cx="888" cy="350" r="74" fill="#e5b24f"/>
+  <g transform="translate(818 310)">
+    <circle cx="0" cy="0" r="42" fill="#183048"/>
+    <rect x="-26" y="46" width="56" height="120" rx="22" fill="#183048"/>
+    <rect x="35" y="58" width="90" height="118" rx="14" fill="#fffaf1" stroke="#183048" stroke-width="8"/>
+    <path d="M58 92h44M58 124h44M58 156h44" stroke="#183048" stroke-width="6" stroke-linecap="round"/>
+    <path d="M48 92l7 8 12-16M48 124l7 8 12-16M48 156l7 8 12-16" fill="none" stroke="#2a8f64" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-20 186l-18 70M22 186l24 70" stroke="#183048" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <text x="90" y="95" fill="#183048" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">Site visits sharpen installer judgment</text>
+  <text x="90" y="145" fill="#35566a" font-family="Segoe UI, Arial, sans-serif" font-size="24">Field observation shows what diagrams hide: access, weathering, maintenance, and real-world tradeoffs.</text>
+</svg>

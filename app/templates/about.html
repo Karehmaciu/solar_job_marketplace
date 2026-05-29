@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}About Us · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-sun"></i> About Us</span>
+    <h1>About Off Grid Energy<br>Alternative Technologies</h1>
+    <p>Kenya's trusted marketplace connecting clients with licensed, professional solar technicians across all 47 counties.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h3>Our mission</h3>
+  <p>Off Grid Energy Alternative Technologies (OGEAT) is Kenya's trusted marketplace for connecting clients with licensed, professional solar technicians. We exist to make solar energy accessible, affordable, and professional across all 47 counties.</p>
+</div>
+
+<div class="grid grid-2" style="margin-top:1.5rem;">
+  <div class="card">
+    <h3>What we do</h3>
+    <p>We verify solar technicians through their professional license documents, match them with clients who need solar installations, repairs, or maintenance, and ensure both sides are protected through admin-reviewed approvals.</p>
+    <p>We also maintain a directory of reputable solar companies in Kenya, and offer advertising opportunities for solar industry businesses.</p>
+  </div>
+  <div class="card">
+    <h3>Why trust us</h3>
+    <p>Every technician on our platform is verified by admin review of their professional license. Every job posting is reviewed before going live. The platform is currently free to use — in the future, a small maintenance token may be introduced to keep the service running. Client contact details are never exposed until explicitly released.</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1.5rem;">
+  <h3>Regulatory compliance</h3>
+  <p>We operate in accordance with the Energy Act, 2019 and Kenyan energy regulations. Our platform requires technicians to hold valid professional licenses before they can access job details or client information, and we reserve the right to verify credentials at any time.</p>
+  <p>We comply with the Kenya Data Protection Act, 2019, and take user privacy seriously. All personal data is processed lawfully and stored securely.</p>
+</div>
+
+<div class="actions" style="margin-top:1.5rem;">
+  <a class="button" href="{{ url_for('main.contact') }}">Contact us</a>
+  <a class="button secondary" href="{{ url_for('main.how_it_works') }}">How it works</a>
+</div>
+{% endblock %}

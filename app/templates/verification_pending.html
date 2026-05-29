@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Verification pending — OGEAT{% endblock %}
+{% block content %}
+<div class="card" style="max-width:600px;margin:2rem auto;text-align:center;">
+  <span class="badge badge-pending">Verification pending</span>
+  {% if current_user.role.value == 'technician' %}
+    <h1>Admin review required</h1>
+    <p>Your technician account is waiting for license verification. Full job details unlock after approval.</p>
+  {% else %}
+    <h1>Almost there!</h1>
+  {% endif %}
+
+  {% if not current_user.is_email_verified %}
+    <p style="margin-top:1rem;">We sent a verification link to <strong>{{ current_user.email }}</strong>. Please check your inbox (and spam folder) and click the link to verify your email address.</p>
+    <form method="post" action="{{ url_for('main.resend_verification') }}" style="margin-top:1.5rem;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn">Resend verification email</button>
+    </form>
+  {% else %}
+    <p style="margin-top:1rem;">Your email is verified. Your account is pending admin review.</p>
+  {% endif %}
+
+  <p style="margin-top:1.5rem;"><a href="{{ url_for('main.route_dashboard') }}">Go to dashboard</a></p>
+</div>
+{% endblock %}

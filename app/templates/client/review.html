@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Review Technician · OGEAT{% endblock %}
+
+{% block page_hero %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="hero-pill"><i class="fa-solid fa-star"></i> Leave a Review</span>
+    <h1>Review technician</h1>
+    <p>Share your experience to help other clients on the OGEAT platform.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="content-with-sidebar">
+
+  <div class="content-main">
+
+    {# ── Context card ── #}
+    <div class="card" style="margin-bottom:1.5rem; padding:20px 24px; background:#f0fdf4; border-color:#a7f3d0;">
+      <p style="margin:0 0 4px; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700; color:#065f46;">
+        <i class="fa-solid fa-briefcase" style="margin-right:5px;"></i>Job
+      </p>
+      <p style="margin:0 0 10px; font-weight:700;">{{ job.title }}</p>
+      <p style="margin:0 0 4px; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700; color:#065f46;">
+        <i class="fa-solid fa-user-tie" style="margin-right:5px;"></i>Technician
+      </p>
+      <p style="margin:0;">{{ tech.full_name }}</p>
+    </div>
+
+    {# ── Review form ── #}
+    <div class="card" style="padding:28px;">
+      <form method="post">
+        {{ form.hidden_tag() }}
+
+        {# Star rating selector #}
+        <div style="margin-bottom:20px;">
+          {{ form.rating.label(style="font-weight:700; display:block; margin-bottom:10px;") }}
+          <div class="star-picker" role="group" aria-label="Select a star rating">
+            {% for val, label in form.rating.choices %}
+            <label class="star-label" style="cursor:pointer; font-size:1.8rem; color:#d1d5db; margin-right:4px;" title="{{ label }}">
+              <input type="radio" name="{{ form.rating.name }}" value="{{ val }}"
+                     style="position:absolute; opacity:0; width:0; height:0;"
+                     {% if form.rating.data == val %}checked{% endif %}>
+              <i class="fa-solid fa-star star-icon" data-val="{{ val }}"></i>
+            </label>
+            {% endfor %}
+          </div>
+          {% for e in form.rating.errors %}<p style="color:var(--danger); font-size:.82rem; margin:4px 0 0;">{{ e }}</p>{% endfor %}
+        </div>
+
+        {# Comment #}
+        <div style="margin-bottom:20px;">
+          {{ form.comment.label(style="font-weight:700; display:block; margin-bottom:4px;") }}
+          {{ form.comment(style="width:100%; box-sizing:border-box; min-height:120px;",
+                          placeholder="Describe your experience — was the technician professional, on time, did the work meet your expectations?") }}
+          {% for e in form.comment.errors %}<p style="color:var(--danger); font-size:.82rem; margin:4px 0 0;">{{ e }}</p>{% endfor %}
+        </div>
+
+        {{ form.submit(class="button", style="width:100%; justify-content:center; padding:13px 24px; font-size:1rem;") }}
+      </form>
+
+      <p style="margin:1rem 0 0; font-size:.85rem; color:var(--muted); text-align:center;">
+        <a href="{{ url_for('main.client_dashboard') }}">← Back to dashboard</a>
+      </p>
+    </div>
+
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-widget sidebar-widget--mint">
+      <h4><i class="fa-solid fa-circle-info" style="margin-right:6px;"></i>Review guidelines</h4>
+      <ul class="check-list" style="font-size:.88rem; margin:0; line-height:2;">
+        <li>✔ Be honest and specific about your experience</li>
+        <li>✔ Mention punctuality, quality of work, and communication</li>
+        <li>✔ Avoid personal information in your comment</li>
+        <li>✔ One review per technician per job</li>
+      </ul>
+    </div>
+    <div class="sidebar-widget sidebar-widget--amber">
+      <h4><i class="fa-solid fa-star" style="margin-right:6px;"></i>Star guide</h4>
+      <ul style="list-style:none; padding:0; margin:0; font-size:.88rem; line-height:2.2;">
+        <li><i class="fa-solid fa-star" style="color:var(--gold);"></i> Poor — not recommended</li>
+        <li><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i> Below average</li>
+        <li><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i> Satisfactory</li>
+        <li><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i> Good</li>
+        <li><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i><i class="fa-solid fa-star" style="color:var(--gold);"></i> Excellent!</li>
+      </ul>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+  // Interactive star picker — highlight stars on hover and on selection
+  const labels = document.querySelectorAll('.star-label');
+  function setStars(upTo) {
+    labels.forEach((lbl, idx) => {
+      lbl.style.color = idx < upTo ? 'var(--gold)' : '#d1d5db';
+    });
+  }
+  labels.forEach((lbl, idx) => {
+    const radio = lbl.querySelector('input[type=radio]');
+    if (radio.checked) setStars(idx + 1);
+    lbl.addEventListener('mouseenter', () => setStars(idx + 1));
+    lbl.addEventListener('mouseleave', () => {
+      const checked = document.querySelector('.star-label input:checked');
+      setStars(checked ? parseInt(checked.value) : 0);
+    });
+    radio.addEventListener('change', () => setStars(idx + 1));
+  });
+  // Init on load
+  const init = document.querySelector('.star-label input:checked');
+  if (init) setStars(parseInt(init.value));
+</script>
+{% endblock %}
